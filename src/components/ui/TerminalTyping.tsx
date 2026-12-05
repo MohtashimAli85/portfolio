@@ -146,7 +146,7 @@ export default function TerminalTyping({
 	const displayedLines = displayedText.split("\n");
 
 	return (
-		<div className="w-full mx-auto max-w-md lg:max-w-lg xl:max-w-2xl rounded-lg border border-theme-stroke bg-theme-background/70 backdrop-blur-sm overflow-hidden transition-shadow duration-300 ease-out hover:shadow-[0px_5px_rgba(255,161,173,0.4),0px_10px_rgba(255,161,173,0.3),0px_15px_rgba(255,161,173,0.2),0px_20px_rgba(255,161,173,0.1),0px_25px_rgba(255,161,173,0.05)]">
+		<div className="w-full mx-auto max-w-2xl rounded-lg border border-theme-stroke bg-theme-background/70 backdrop-blur-sm overflow-hidden transition-shadow duration-300 ease-out hover:shadow-[0px_5px_rgba(255,161,173,0.4),0px_10px_rgba(255,161,173,0.3),0px_15px_rgba(255,161,173,0.2),0px_20px_rgba(255,161,173,0.1),0px_25px_rgba(255,161,173,0.05)]">
 			<div className="flex items-center gap-1.5 border-b border-theme-stroke bg-theme-backdrop/40 px-3 py-2.5">
 				<span
 					aria-hidden="true"
@@ -163,7 +163,7 @@ export default function TerminalTyping({
 				<span className="ml-2 text-xs text-theme-foreground">zsh</span>
 			</div>
 			<div
-				className="p-4 font-mono text-xs leading-relaxed sm:text-sm"
+				className="p-4 font-mono text-xs leading-relaxed sm:text-sm xl:p-6 2xl:text-base"
 				style={{ minHeight: `${lines.length * 35}px` }}
 			>
 				<div className="sr-only">
