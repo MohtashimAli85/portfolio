@@ -6,8 +6,8 @@ import {
 	siteName,
 	siteUrl,
 } from "@/lib/seo";
+import FeaturedWork from "../components/home/featured-work";
 import Shadow from "../components/ui/Shadow";
-import TerminalTyping from "../components/ui/TerminalTyping";
 import Typing from "../components/ui/Typing";
 
 interface CodeLinkProps {
@@ -66,7 +66,7 @@ const personJsonLd = {
 
 export default function Home() {
 	return (
-		<section className="mx-auto flex h-full w-full max-w-360 items-center px-5 py-10 md:px-12 md:py-12 xl:px-20 xl:py-8">
+		<section className="mx-auto flex min-h-full w-full max-w-360 items-center px-5 py-10 md:px-12 md:py-12 xl:px-20 xl:py-8">
 			<script
 				type="application/ld+json"
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD with "<" escaped
@@ -128,16 +128,8 @@ export default function Home() {
 						/>
 					</div>
 				</div>
-				<div className="relative hidden min-w-0 items-center justify-center xl:flex">
-					<TerminalTyping
-						lines={[
-							"$ status",
-							"> Building [PromptPrivacy](https://promptprivacy.com/), an enterprise AI and data-governance platform @ Spark AI",
-							"",
-							"$ stack --core",
-							"> React · Next.js · TypeScript · Tailwind CSS",
-						]}
-					/>
+				<div className="relative flex min-w-0 items-center justify-start xl:justify-center">
+					<FeaturedWork className="max-w-xl xl:max-w-120 2xl:max-w-xl" />
 				</div>
 			</div>
 		</section>
