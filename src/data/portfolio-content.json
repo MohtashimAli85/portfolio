@@ -195,7 +195,7 @@
 						"slug": "hardware-and-solar",
 						"title": "Hardware and Solar",
 						"order": 2,
-						"content": "I build and optimize physical infrastructure.\n\nThis includes an automated 4kW home solar power installation paired with lithium battery management, and a custom AMD desktop build matched to a QHD 1440p monitor setup.\n\nI also wrote Solar Hub, my own macOS app built with Tauri and React. It monitors the inverter and reads the battery's BMS over Bluetooth, and it uses AI to decide when the house runs on battery and when it runs on solar.",
+						"content": "I build and optimize physical infrastructure.\n\nThis includes an automated 4kW home solar power installation paired with lithium battery management, and a custom AMD desktop build matched to a QHD 1440p monitor setup.\n\nI also wrote Solar Hub, my own cross-platform app built with Tauri and React, with an Android companion. It monitors the inverter and reads the battery's BMS over Bluetooth, and it uses AI to decide when the house runs on battery and when it runs on solar.",
 						"links": [],
 						"related": [
 							{

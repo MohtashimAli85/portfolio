@@ -139,20 +139,20 @@ export const projectDetails: ProjectDetail[] = [
 		title: "Solar Hub",
 		kind: "personal",
 		tagline:
-			"A macOS desktop app that watches my home solar setup and decides when to run on battery.",
+			"A cross-platform app that watches my home solar setup and uses AI to decide when to run on battery.",
 		summary:
-			"Solar Hub shows what the inverter and battery are doing right now, and uses AI to decide when the house should run on battery and when it should be in solar mode. It is built with Tauri 2, Rust and React 19, and it runs against my own hardware.",
+			"Solar Hub shows what the inverter and battery are doing right now, and uses AI to decide when the house should run on battery and when it should be in solar mode. It is built with Tauri 2, Rust and React 19, runs on macOS, Windows and Linux, and has an Android app that pairs with the desktop or works on its own. It runs against my own hardware.",
 		role: "Designer and developer",
 		period: "Sep 2026 – Present",
-		status: "Active, used at home",
+		status: "Active, dev builds for Windows, Linux and Android",
 		highlights: [
-			"Live dashboard: battery percentage, charge and discharge rate with a time estimate, solar input, house load and grid status.",
-			"Reads the battery straight from its JBD BMS over Bluetooth: cell voltages, balance, temperatures and protection flags.",
-			"Reads the inverter through its cloud API; WatchPower inverters can be added as read-only devices.",
-			"Groq and Gemini models decide battery or solar mode and log every decision with the reason. It starts in dry-run mode.",
-			"An ESP32 with an IR remote switches the geyser on and off.",
-			"macOS notifications for grid loss, low battery, BMS protection and every automation switch, plus phone access to the main controls.",
-			"Logins and API keys are kept in the macOS Keychain, not on disk.",
+			"Groq and Gemini models, with fallback across models, run a night agent and a day agent that decide battery or solar mode within hard limits, and log every decision with the reason.",
+			"Desktop app for macOS, Windows and Linux, plus an Android app that pairs over the LAN or runs fully on its own with a setup wizard.",
+			"Two inverter clouds: Solar of Things, which finds the inverter from the login, and read-only WatchPower inverters with their own dashboard, sun curve, grid units and bills.",
+			"Reads the battery straight from its JBD BMS over Bluetooth: cell voltages, temperatures and protection flags, and estimates through BMS dropouts.",
+			"Plans the water motor, geyser and scooter on spare solar, and switches the geyser through an ESP32 Wi-Fi remote.",
+			"Units, readings, balance and bills for any number of meters, plus an hourly household load profile learned from 40 days of recordings.",
+			"GitHub Actions build the Windows installer, Linux packages and a signed Android APK, and publish them to a rolling dev-build release.",
 		],
 		stack: [
 			"Tauri 2",
@@ -164,23 +164,27 @@ export const projectDetails: ProjectDetail[] = [
 			"TanStack Query",
 			"Recharts",
 			"Node.js",
+			"Android",
 			"ESP32",
 			"Groq",
 			"Gemini",
+			"GitHub Actions",
 		],
 		links: {
 			github: "https://github.com/MohtashimAli85/solar-hub",
+			download:
+				"https://github.com/MohtashimAli85/solar-hub/releases/tag/dev-build",
 		},
 		stats: [
-			{ value: "macOS", label: "platform" },
-			{ value: "JBD BMS", label: "battery link" },
+			{ value: "4", label: "platforms" },
+			{ value: "2", label: "inverter clouds" },
 			{ value: "2", label: "AI providers" },
 		],
 		sections: [
 			{
 				heading: "What it does",
 				paragraphs: [
-					"The app has tabs for the dashboard, battery health, inverter detail, automation, devices and settings. The Rust side talks to the inverter cloud and the BMS, and a small Node agent handles the AI calls.",
+					"The app has tabs for the dashboard, battery health, inverter detail, automation, devices and settings. The Rust side talks to the inverter clouds and the BMS, and a small Node agent handles the AI calls. Notifications cover grid off and back, low battery, high discharge, temperature and BMS protection.",
 				],
 			},
 			{
@@ -196,7 +200,8 @@ export const projectDetails: ProjectDetail[] = [
 			{
 				heading: "Known limitations",
 				bullets: [
-					"macOS only, with self-signed builds.",
+					"The macOS build is self-signed.",
+					"Automation runs on the desktop app, not on the Android app alone.",
 					"The automation cannot run on WatchPower inverters, which are read-only.",
 					"Data and outage detection only happen while the app is running.",
 				],
