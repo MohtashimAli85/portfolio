@@ -1,6 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
+const PREFIX_CHARS = 3;
+const MOBILE_INDENT = 16;
+
 function splitIntoLines(text: string, charsPerLine: number): string[] {
 	const words = text.split(" ");
 	const lines: string[] = [];
@@ -36,9 +39,15 @@ const FileContent = ({ children }: { children: React.ReactNode }) => {
 			// subtract line-number column width (the md:table-cell span)
 			const lineNumCol = container.querySelector("[data-line-num]");
 			const lineNumWidth = lineNumCol?.getBoundingClientRect().width ?? 0;
-			const available = container.getBoundingClientRect().width - lineNumWidth;
+			const wide = lineNumWidth > 0;
+			const available =
+				container.getBoundingClientRect().width -
+				lineNumWidth -
+				(wide ? 0 : MOBILE_INDENT);
 			if (charWidth > 0) {
-				setCharsPerLine(Math.floor(available / charWidth));
+				setCharsPerLine(
+					Math.floor(available / charWidth) - (wide ? PREFIX_CHARS : 0),
+				);
 			}
 		};
 

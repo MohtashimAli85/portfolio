@@ -18,7 +18,7 @@ const Layout: FC<Props> = ({ children }) => {
 			<main
 				id="main-content"
 				tabIndex={-1}
-				className="flex-1 bg-primary overflow-auto focus:outline-none"
+				className="relative min-h-0 flex-1 overflow-auto bg-primary focus:outline-none"
 			>
 				{children}
 			</main>

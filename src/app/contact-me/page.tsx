@@ -11,9 +11,9 @@ export const metadata: Metadata = pageMetadata({
 
 const ContactMe = () => {
 	return (
-		<div className="md:flex min-w-0 md:overflow-hidden h-full">
+		<div className="min-w-0 md:flex md:h-full md:min-h-0 md:overflow-hidden">
 			<Sidebar />
-			<div className="flex-1 min-w-0 overflow-auto p-6 md:p-10">
+			<div className="relative min-w-0 flex-1 p-6 md:overflow-y-auto md:p-10">
 				<ContactForm />
 			</div>
 		</div>

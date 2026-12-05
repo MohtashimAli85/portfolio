@@ -14,11 +14,13 @@ const CategoryLayout = async ({
 	const { category } = await params;
 
 	return (
-		<div className="md:flex min-w-0 flex-1">
+		<div className="min-w-0 flex-1 md:flex md:min-h-0 md:overflow-hidden">
 			<Sidebar category={category as ProfileCategories} />
-			<div className="flex-1 min-w-0">
+			<div className="flex min-w-0 flex-1 flex-col md:min-h-0">
 				<TabList />
-				<div className="px-4 md:px-10 py-3">{children}</div>
+				<div className="relative px-4 py-3 md:min-h-0 md:flex-1 md:overflow-y-auto md:px-10">
+					{children}
+				</div>
 			</div>
 		</div>
 	);

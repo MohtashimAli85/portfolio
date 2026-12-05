@@ -34,9 +34,9 @@ const Projects = async ({ searchParams }: ProjectsProps) => {
 
 	return (
 		<TabProvider>
-			<div className="md:flex min-w-0 md:overflow-hidden h-full">
+			<div className="min-w-0 md:flex md:h-full md:min-h-0 md:overflow-hidden">
 				<Sidebar />
-				<div className="flex-1 min-w-0 overflow-auto p-6">
+				<div className="relative min-w-0 flex-1 p-6 md:overflow-y-auto">
 					<h2 className="mb-6 font-mono text-sm text-muted-foreground">
 						{COPY.featuredProjects}
 					</h2>

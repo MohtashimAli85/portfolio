@@ -23,7 +23,7 @@ export const Sidebar = ({ category: currentCategory }: Props) => {
 
 	return (
 		<>
-			<div className="border-r w-63 h-full border-theme-stroke shrink-0 hidden md:block">
+			<div className="relative hidden h-full w-63 shrink-0 overflow-y-auto border-r border-theme-stroke md:block">
 				<Collapsible defaultOpen>
 					<CollapsibleTrigger>{currentCategory}-info</CollapsibleTrigger>
 					<CollapsibleContent className="mt- space-y-1 ">

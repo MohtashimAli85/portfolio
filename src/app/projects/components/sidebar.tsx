@@ -38,7 +38,7 @@ export const Sidebar = () => {
 	return (
 		<>
 			<h1 className="p-6 md:sr-only">_projects</h1>
-			<div className="border-r  md:w-80 md:h-full border-theme-stroke shrink-0 ">
+			<div className="relative shrink-0 border-r border-theme-stroke md:h-full md:w-80 md:overflow-y-auto">
 				<Collapsible defaultOpen>
 					<CollapsibleTrigger>projects</CollapsibleTrigger>
 					<CollapsibleContent className="space-y-1 p-3">
