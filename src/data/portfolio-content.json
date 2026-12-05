@@ -10,7 +10,7 @@
 						"slug": "spark-ai",
 						"title": "Spark AI",
 						"order": 1,
-						"content": "I joined Spark AI as a Senior Frontend Developer in July 2023, became Team Lead in August 2024, and transitioned to Platform Architect in November 2025.\n\nI lead a cross-functional team of eight, including developers, designers, and QA engineers. My role focuses on high-level architecture, strategic planning, and design validation.\n\nMy core focus is PromptPrivacy, an enterprise Data-as-a-Service platform built as a Yarn Workspaces monorepo. I led its structural shift into separate user, admin, and shared-library codebases, and drove a complete migration to TypeScript, enforcing strict type safety and dropping runtime errors across a team of three developers.\n\nI also rebuilt the core design system from Material UI to Tailwind CSS and shadcn/ui, replacing UI patterns that had been duplicated across the codebase with a properly defined theme and reusable components — work I drove on instinct with no prior mentorship on the approach, cutting build bundle size by 20% using next-bundle-analyzer.\n\nI engineered core authentication workflows and a custom Prompt Studio tool within PromptPrivacy, and separately refactored the Ethera codebase. I maintain code quality by enforcing Git branching rules and leading deep pull request reviews to block production bugs, keeping the team at a 100% on-time sprint delivery rate.",
+						"content": "I joined Spark AI as a Senior Frontend Developer in July 2023, became Team Lead in August 2024, and transitioned to Platform Architect in November 2025.\n\nI lead a cross-functional team of eight, including developers, designers, and QA engineers. My role focuses on high-level architecture, strategic planning, and design validation.\n\nMy core focus is PromptPrivacy, an enterprise AI and data-governance platform, and it is the main product I work on. I have worked on its user portal since August 2023. The codebase is a workspaces monorepo, and I led its structural shift into separate user, admin, and shared-library codebases, and drove a complete migration to TypeScript, enforcing strict type safety and dropping runtime errors across a team of three developers.\n\nI also rebuilt the core design system from Material UI to Tailwind CSS and shadcn/ui, replacing UI patterns that had been duplicated across the codebase with a properly defined theme and reusable components — work I drove on instinct with no prior mentorship on the approach, cutting build bundle size by 20% using next-bundle-analyzer.\n\nI engineered core authentication workflows and a custom Prompt Studio tool within PromptPrivacy, and separately refactored the Ethera codebase. I maintain code quality by enforcing Git branching rules and leading deep pull request reviews to block production bugs, keeping the team at a 100% on-time sprint delivery rate.",
 						"links": [
 							{
 								"label": "Team Leadership Recognition",
@@ -19,6 +19,12 @@
 							{
 								"label": "Standout Performer Award",
 								"url": "https://www.linkedin.com/posts/sparkai-ca_teamleader-bonusdays-dreamteam-activity-7417506948478029825-gSG6"
+							}
+						],
+						"related": [
+							{
+								"label": "PromptPrivacy project page",
+								"href": "/projects/promptprivacy"
 							}
 						]
 					},
@@ -83,6 +89,14 @@
 						"order": 3,
 						"content": "I manage my local engineering environment on Apple silicon hardware, currently using a MacBook Pro M1.\n\nFor version control, I maintain a strict Git workflow with structured branching and semantic commit history.\n\nI use ESLint to automate code quality and styling guidelines across teams.\n\nFor project management and tracking cross-functional deliverables, I adapt to either Jira or Trello, optimizing workflows to minimize administrative overhead.",
 						"links": []
+					},
+					{
+						"id": "desktop-and-ai",
+						"slug": "desktop-and-ai",
+						"title": "Desktop and AI",
+						"order": 4,
+						"content": "Beyond the browser, I build desktop apps with Tauri 2 and its Rust backend, and with Electron.\n\nFor AI features, I integrate models through the Vercel AI SDK with Gemini, Groq, and Anthropic and OpenAI providers, and I run on-device models with node-llama-cpp.\n\nMy desktop apps are local-first, keeping data on the device in SQLite through Drizzle ORM.",
+						"links": []
 					}
 				]
 			}
@@ -97,8 +111,18 @@
 						"slug": "overview",
 						"title": "Overview",
 						"order": 1,
-						"content": "I am Mohtashim Ali, a Frontend Developer and Platform Architect based in Pakistan with over four years of professional experience.\n\nI build fast, optimized, and architecturally sound web applications.\n\nWhat drives me is engineering clean, maintainable systems that solve complex performance challenges.\n\nCurrently, I am expanding my backend and data knowledge by building a personal finance app using Next.js, and SQLite to automate transaction tracking.",
-						"links": []
+						"content": "I am Mohtashim Ali, a Frontend Developer and Platform Architect based in Pakistan with over four years of professional experience.\n\nI build fast, optimized, and architecturally sound web applications.\n\nWhat drives me is engineering clean, maintainable systems that solve complex performance challenges.\n\nOn the side, I build local-first desktop apps, including Personal Finance and Solar Hub.\n\nCurrently, I am expanding my backend and data knowledge by building a personal finance app using Next.js, and SQLite to automate transaction tracking.",
+						"links": [],
+						"related": [
+							{
+								"label": "Personal Finance project page",
+								"href": "/projects/personal-finance"
+							},
+							{
+								"label": "Solar Hub project page",
+								"href": "/projects/solar-hub"
+							}
+						]
 					}
 				]
 			},
@@ -171,8 +195,14 @@
 						"slug": "hardware-and-solar",
 						"title": "Hardware and Solar",
 						"order": 2,
-						"content": "I build and optimize physical infrastructure.\n\nThis includes an automated 4kW home solar power installation paired with lithium battery management, and a custom AMD desktop build matched to a QHD 1440p monitor setup.",
-						"links": []
+						"content": "I build and optimize physical infrastructure.\n\nThis includes an automated 4kW home solar power installation paired with lithium battery management, and a custom AMD desktop build matched to a QHD 1440p monitor setup.\n\nI also wrote Solar Hub, my own macOS app built with Tauri and React. It monitors the inverter and reads the battery's BMS over Bluetooth, and it uses AI to decide when the house runs on battery and when it runs on solar.",
+						"links": [],
+						"related": [
+							{
+								"label": "Solar Hub project page",
+								"href": "/projects/solar-hub"
+							}
+						]
 					},
 					{
 						"id": "research-rabbit-holes",

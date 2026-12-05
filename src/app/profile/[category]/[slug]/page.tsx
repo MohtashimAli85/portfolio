@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { FileContent } from "@/components/ui/file";
 import {
@@ -34,6 +35,7 @@ export default async function Page({ params }: Props) {
 
 	const item = profileItemMap[category][slug];
 	const links = item?.links;
+	const related = item?.related;
 
 	return (
 		<>
@@ -54,6 +56,22 @@ export default async function Page({ params }: Props) {
 								>
 									{link.label}
 								</a>
+							</Button>
+						))}
+					</div>
+				</div>
+			)}
+			{related && related.length > 0 && (
+				<div className="mt-6 space-y-3 border-t border-theme-stroke pt-6">
+					<p className="font-mono text-sm text-theme-foreground/60">
+						{"//"} related
+					</p>
+					<div className="flex flex-wrap gap-3">
+						{related.map((link) => (
+							<Button key={link.href} variant="secondary" asChild>
+								<Link href={link.href} className="text-sm">
+									{link.label}
+								</Link>
 							</Button>
 						))}
 					</div>

@@ -1,4 +1,26 @@
+import type { Route } from "next";
 import data from "@/data/portfolio-content.json";
+
+export type ProfileRelatedLink = {
+	label: string;
+	href: Route;
+};
+
+type ProfileItemData = {
+	id: string;
+	slug: string;
+	title: string;
+	order: number;
+	content: string;
+	links: { label: string; url: string }[];
+	related?: ProfileRelatedLink[];
+};
+
+type ProfileFolderData = {
+	name: string;
+	color: string;
+	items: ProfileItemData[];
+};
 
 // 1. The raw profile object
 export const profileData = data.profile;
@@ -16,7 +38,7 @@ export const profileCategories: ProfileCategories[] = [
 // 4. All items from all categories mixed into one flat array
 export const allProfileItems = Object.entries(profileData).flatMap(
 	([category, categoryData]) =>
-		Object.values(categoryData)
+		Object.values(categoryData as Record<string, ProfileFolderData>)
 			.flatMap((folderData) => folderData.items)
 			.map((item) => ({ ...item, category: category as ProfileCategories })),
 );
