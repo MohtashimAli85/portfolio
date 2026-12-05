@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const detail = getProjectDetail(slug);
 	if (!detail) return {};
 
-	const cover = detail.images?.[0];
+	const cover = detail.ogImage ?? detail.images?.[0];
 
 	return pageMetadata({
 		title: detail.title,

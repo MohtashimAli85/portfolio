@@ -55,6 +55,7 @@ export type ProjectDetail = {
 	stats?: ProjectStat[];
 	sections?: ProjectSection[];
 	images?: ProjectImage[];
+	ogImage?: ProjectImage;
 };
 
 export type FeaturedProject = {

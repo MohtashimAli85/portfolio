@@ -94,6 +94,12 @@ export const projectDetails: ProjectDetail[] = [
 				],
 			},
 		],
+		ogImage: {
+			src: "/projects/promptprivacy/og.jpg",
+			alt: "PromptPrivacy CTEM executive dashboard showing vulnerability severity, CVE status and a trend chart",
+			width: 1200,
+			height: 630,
+		},
 		images: [
 			{
 				src: "/projects/promptprivacy/ctem-executive-dashboard.webp",

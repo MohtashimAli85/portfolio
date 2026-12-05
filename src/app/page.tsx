@@ -6,7 +6,6 @@ import {
 	siteName,
 	siteUrl,
 } from "@/lib/seo";
-import KeyboardShortcuts from "../components/ui/KeyboardShortcuts";
 import Shadow from "../components/ui/Shadow";
 import TerminalTyping from "../components/ui/TerminalTyping";
 import Typing from "../components/ui/Typing";
@@ -129,7 +128,7 @@ export default function Home() {
 					<TerminalTyping
 						lines={[
 							"$ status",
-							"> Building [PromptPrivacy](https://promptprivacy.com/), an enterprise DaaS platform @ Spark AI",
+							"> Building [PromptPrivacy](https://promptprivacy.com/), an enterprise AI and data-governance platform @ Spark AI",
 							"",
 							"$ stack --core",
 							"> React · Next.js · TypeScript · Tailwind CSS",
