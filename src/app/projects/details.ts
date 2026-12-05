@@ -338,7 +338,7 @@ export const projectDetails: ProjectDetail[] = [
 		],
 		links: {
 			github: "https://github.com/MohtashimAli85/portfolio",
-			live: "https://portfolio-mohtashimali85.vercel.app",
+			live: "https://mohtashim-ali.netlify.app",
 		},
 	},
 ];

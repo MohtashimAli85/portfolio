@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const siteUrl = "https://portfolio-mohtashimali85.vercel.app";
+export const siteUrl = "https://mohtashim-ali.netlify.app";
 export const siteName = "Mohtashim Ali";
 export const jobTitle = "Frontend Developer & Platform Architect";
 export const siteTitle = `${siteName} — ${jobTitle}`;
