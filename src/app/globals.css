@@ -208,6 +208,7 @@
 	--color-theme-stroke: var(--color-primitive-slate-700);
 	--color-theme-heading-foreground: var(--color-primitive-slate-50);
 	--color-theme-foreground: var(--color-primitive-slate-400);
+	--color-muted-foreground: var(--color-primitive-slate-400);
 	--color-theme-link-foreground: var(--color-primitive-rose-300);
 	--color-theme-link-hover-foreground: var(--color-primitive-rose-200);
 
