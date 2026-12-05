@@ -111,7 +111,7 @@
 						"slug": "overview",
 						"title": "Overview",
 						"order": 1,
-						"content": "I am Mohtashim Ali, a Lead Frontend Engineer based in Pakistan with over four years of professional experience.\n\nI build fast, optimized, and architecturally sound web applications.\n\nWhat drives me is engineering clean, maintainable systems that solve complex performance challenges.\n\nOn the side, I build local-first desktop apps, including Personal Finance and Solar Hub.\n\nCurrently, I am expanding my backend and data knowledge by building a personal finance app using Next.js and SQLite to automate transaction tracking.",
+						"content": "I am Mohtashim Ali, a Lead Frontend Engineer based in Pakistan with over four years of professional experience.\n\nI build fast, optimized, and architecturally sound web applications.\n\nWhat drives me is engineering clean, maintainable systems that solve complex performance challenges.\n\nOn the side, I build local-first apps for desktop and Android, including Personal Finance and Solar Hub.\n\nThrough them I am going deeper into Rust, encrypted SQLite and AI integrations, beyond the frontend.",
 						"links": [],
 						"related": [
 							{
