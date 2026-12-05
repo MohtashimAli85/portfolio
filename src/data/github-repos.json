@@ -1,0 +1,263 @@
+[
+	{
+		"name": "portfolio",
+		"url": "https://github.com/MohtashimAli85/portfolio",
+		"language": ["next", "react", "react-dom"],
+		"dependency": ["@remixicon/react"],
+		"featured": true
+	},
+	{
+		"name": "personal-finance",
+		"url": "https://github.com/MohtashimAli85/personal-finance",
+		"language": ["next", "react", "react-dom", "tw-animate-css"],
+		"featured": true,
+		"dependency": [
+			"@base-ui/react",
+			"@hookform/resolvers",
+			"better-sqlite3",
+			"class-variance-authority",
+			"clsx",
+			"date-fns",
+			"imapflow",
+			"lucide-react",
+			"mailparser",
+			"radix-ui",
+			"react-day-picker",
+			"react-hook-form",
+			"shadcn",
+			"tailwind-merge",
+			"zod"
+		]
+	},
+	{
+		"name": "Restaurant-Invoice",
+		"url": "https://github.com/MohtashimAli85/Restaurant-Invoice",
+		"language": ["JavaScript", "SCSS", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "personal-blog",
+		"url": "https://github.com/MohtashimAli85/personal-blog",
+		"language": ["react", "react-dom", "next"],
+		"dependency": []
+	},
+	{
+		"name": "automojo",
+		"url": "https://github.com/MohtashimAli85/automojo",
+		"language": ["next", "react", "react-dom", "tailwindcss-animate"],
+		"featured": true,
+		"dependency": [
+			"@hookform/resolvers",
+			"@radix-ui/react-accordion",
+			"@radix-ui/react-alert-dialog",
+			"@radix-ui/react-avatar",
+			"@radix-ui/react-checkbox",
+			"@radix-ui/react-collapsible",
+			"@radix-ui/react-dialog",
+			"@radix-ui/react-dropdown-menu",
+			"@radix-ui/react-icons",
+			"@radix-ui/react-label",
+			"@radix-ui/react-popover",
+			"@radix-ui/react-radio-group",
+			"@radix-ui/react-scroll-area",
+			"@radix-ui/react-select",
+			"@radix-ui/react-separator",
+			"@radix-ui/react-slot",
+			"@radix-ui/react-switch",
+			"@radix-ui/react-tabs",
+			"@radix-ui/react-toast",
+			"@radix-ui/react-toggle",
+			"@radix-ui/react-tooltip",
+			"@reduxjs/toolkit",
+			"@tanstack/react-query",
+			"@tanstack/react-table",
+			"axios",
+			"class-variance-authority",
+			"clsx",
+			"cmdk",
+			"cookies-next",
+			"date-fns",
+			"immer",
+			"jspdf",
+			"jspdf-autotable",
+			"lucide-react",
+			"react-day-picker",
+			"react-hook-form",
+			"react-imask",
+			"react-redux",
+			"redux-persist",
+			"sharp",
+			"tailwind-merge",
+			"zod"
+		]
+	},
+	{
+		"name": "blogr",
+		"url": "https://github.com/MohtashimAli85/blogr",
+		"language": ["next", "react", "react-dom", "tailwindcss-animate"],
+		"dependency": [
+			"@radix-ui/react-icons",
+			"class-variance-authority",
+			"clsx",
+			"firebase",
+			"react-markdown",
+			"tailwind-merge"
+		]
+	},
+	{
+		"name": "Testimonials-grid-section-main",
+		"url": "https://github.com/MohtashimAli85/Testimonials-grid-section-main",
+		"language": ["HTML", "CSS"],
+		"dependency": []
+	},
+	{
+		"name": "clipboard-landing-page",
+		"url": "https://github.com/MohtashimAli85/clipboard-landing-page",
+		"language": ["HTML", "CSS"],
+		"dependency": []
+	},
+	{
+		"name": "interactive-rating-component-main",
+		"url": "https://github.com/MohtashimAli85/interactive-rating-component-main",
+		"language": ["CSS", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "advice-generator-app",
+		"url": "https://github.com/MohtashimAli85/advice-generator-app",
+		"language": ["HTML", "JavaScript"],
+		"dependency": []
+	},
+	{
+		"name": "Webber",
+		"url": "https://github.com/MohtashimAli85/Webber",
+		"language": ["HTML", "SCSS", "CSS", "JavaScript"],
+		"dependency": []
+	},
+	{
+		"name": "chat-app-css-illustration-master",
+		"url": "https://github.com/MohtashimAli85/chat-app-css-illustration-master",
+		"language": ["SCSS", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "time-tracking-dashboard-main",
+		"url": "https://github.com/MohtashimAli85/time-tracking-dashboard-main",
+		"language": ["react", "react-dom"],
+		"dependency": ["react-scripts"]
+	},
+	{
+		"name": "calculator-app-main",
+		"url": "https://github.com/MohtashimAli85/calculator-app-main",
+		"language": ["SCSS", "JavaScript", "CSS", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "fylo-data-storage-component",
+		"url": "https://github.com/MohtashimAli85/fylo-data-storage-component",
+		"language": ["CSS", "HTML", "JavaScript"],
+		"dependency": []
+	},
+	{
+		"name": "social-media-dashboard-with-theme-switcher-master",
+		"url": "https://github.com/MohtashimAli85/social-media-dashboard-with-theme-switcher-master",
+		"language": ["JavaScript", "CSS", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "four-card-feature-section-master",
+		"url": "https://github.com/MohtashimAli85/four-card-feature-section-master",
+		"language": ["CSS", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "coding-bootcamp-testimonials-slider-master",
+		"url": "https://github.com/MohtashimAli85/coding-bootcamp-testimonials-slider-master",
+		"language": ["CSS", "JavaScript", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "project-tracking-intro-component-master",
+		"url": "https://github.com/MohtashimAli85/project-tracking-intro-component-master",
+		"language": ["CSS", "HTML", "JavaScript"],
+		"dependency": []
+	},
+	{
+		"name": "fylo-dark-theme-landing-page-master",
+		"url": "https://github.com/MohtashimAli85/fylo-dark-theme-landing-page-master",
+		"language": ["HTML", "CSS"],
+		"dependency": []
+	},
+	{
+		"name": "huddle-landing-page-with-alternating-feature-blocks-master",
+		"url": "https://github.com/MohtashimAli85/huddle-landing-page-with-alternating-feature-blocks-master",
+		"language": ["CSS", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "profile-card-component",
+		"url": "https://github.com/MohtashimAli85/profile-card-component",
+		"language": ["CSS", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "Al-Infitar-Verse-6",
+		"url": "https://github.com/MohtashimAli85/Al-Infitar-Verse-6",
+		"language": ["CSS", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "ping-coming-soon",
+		"url": "https://github.com/MohtashimAli85/ping-coming-soon",
+		"language": ["CSS", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "intro-component-with-signup-form",
+		"url": "https://github.com/MohtashimAli85/intro-component-with-signup-form",
+		"language": ["HTML", "CSS"],
+		"dependency": []
+	},
+	{
+		"name": "huddle-landing-page-with-single-introductory-section-master",
+		"url": "https://github.com/MohtashimAli85/huddle-landing-page-with-single-introductory-section-master",
+		"language": ["CSS", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "3-column-preview-card-component",
+		"url": "https://github.com/MohtashimAli85/3-column-preview-card-component",
+		"language": ["CSS", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "single-price-grid-component-master",
+		"url": "https://github.com/MohtashimAli85/single-price-grid-component-master",
+		"language": ["CSS", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "Social-proof-section",
+		"url": "https://github.com/MohtashimAli85/Social-proof-section",
+		"language": ["HTML", "CSS"],
+		"dependency": []
+	},
+	{
+		"name": "base-apparel-coming-soon",
+		"url": "https://github.com/MohtashimAli85/base-apparel-coming-soon",
+		"language": ["CSS", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "article-preview-component",
+		"url": "https://github.com/MohtashimAli85/article-preview-component",
+		"language": ["CSS", "HTML"],
+		"dependency": []
+	},
+	{
+		"name": "al-mujadila-about-Levels",
+		"url": "https://github.com/MohtashimAli85/al-mujadila-about-Levels",
+		"language": ["HTML", "CSS"],
+		"dependency": []
+	}
+]

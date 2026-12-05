@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useRef, useState } from "react";
 import MenuIcon from "@/app/icons/social/MenuIcon";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/button";
 import Item from "./nav-item";
 import navbarRoutes from "./routes";
 

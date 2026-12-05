@@ -2,7 +2,7 @@ import Link from "next/link";
 import type React from "react";
 import type { FC } from "react";
 import useActivePath from "@/hooks/use-active-path";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/tailwind.util";
 import type { NavbarRoute } from "./routes";
 
 interface Props extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -11,7 +11,10 @@ interface Props extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
 	delay?: string;
 	open?: boolean;
 }
-const NavItem: FC<Props> = ({
+const 
+
+
+NavItem: FC<Props> = ({
 	route,
 	isMobile = false,
 	delay,

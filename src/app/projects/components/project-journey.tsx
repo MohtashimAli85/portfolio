@@ -125,11 +125,11 @@ const ProjectJourney = ({ projects, grouped }: ProjectJourneyProps) => {
 	if (projects.length === 0) return null;
 
 	return (
-		<Collapsible className="mt-10 border border-theme-stroke rounded-xl overflow-hidden">
+		<Collapsible className="mt-10 border border-theme-stroke overflow-hidden ">
 			<CollapsibleTrigger className="w-full">
 				{formatEarlierProjectsLabel(projects.length)}
 			</CollapsibleTrigger>
-			<CollapsibleContent className="p-6 pt-4">
+			<CollapsibleContent className="p-6 pt-4 border-b border-theme-stroke">
 				<Timeline className="space-y-8">
 					{STAGES.map(({ stage, label }, index) => {
 						const stageProjects = grouped.get(stage) ?? [];
@@ -138,10 +138,10 @@ const ProjectJourney = ({ projects, grouped }: ProjectJourneyProps) => {
 						return (
 							<TimelineItem key={stage}>
 								<CollapsibleSub>
-									<CollapsibleSubTrigger className="mb-2 font-mono text-indigo-400 pl-0 py-1">
+									<CollapsibleSubTrigger className="">
 										{formatStageTitle(index + 1, label, stageProjects.length)}
 									</CollapsibleSubTrigger>
-									<CollapsibleSubContent className="space-y-1 pb-2">
+									<CollapsibleSubContent>
 										{stageProjects.map((project) => (
 											<ProjectJourneyItem
 												key={project.name}

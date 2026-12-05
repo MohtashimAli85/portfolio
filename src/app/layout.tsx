@@ -8,12 +8,25 @@ const fira_code = Fira_Code({
 	weight: ["300", "400", "500", "700"],
 });
 
+const description =
+	"Senior Frontend Developer & Team Lead with 4+ years building production Next.js, TypeScript, and Tailwind CSS platforms.";
+
 export const metadata: Metadata = {
 	title: {
-		default: "Mohtashim Ali",
+		default: "Mohtashim Ali — Senior Frontend Developer",
 		template: "%s | Mohtashim Ali",
 	},
-	description: "Developed by Mohtashim Ali",
+	description,
+	openGraph: {
+		title: "Mohtashim Ali — Senior Frontend Developer",
+		description,
+		type: "website",
+	},
+	twitter: {
+		card: "summary",
+		title: "Mohtashim Ali — Senior Frontend Developer",
+		description,
+	},
 };
 
 export default function RootLayout({

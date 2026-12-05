@@ -9,13 +9,15 @@ const SidebarItem = ({ skill }: { skill: SkillItem }) => {
 	const skills = searchParams.get("skills");
 	const isActive = skills?.includes(skill.value);
 	const handleCheckboxChange = () => {
-		const newSkills = skills ? skills.split(",") : [];
+		const params = new URLSearchParams(searchParams.get("skills") || "");
 		if (isActive) {
-			newSkills.splice(newSkills.indexOf(skill.value), 1);
+			params.delete(skill.value);
 		} else {
-			newSkills.push(skill.value);
+			params.append(skill.value, "");
 		}
-		router.push(`/projects?skills=${newSkills.join(",")}`);
+		const skills = params.toString();
+		console.log("skills", skills); 
+		router.push(skills ? `/projects?skills=${skills}` : "/projects");
 	};
 	return (
 		<label
