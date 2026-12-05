@@ -111,7 +111,7 @@
 						"slug": "overview",
 						"title": "Overview",
 						"order": 1,
-						"content": "I am Mohtashim Ali, a Frontend Developer and Platform Architect based in Pakistan with over four years of professional experience.\n\nI build fast, optimized, and architecturally sound web applications.\n\nWhat drives me is engineering clean, maintainable systems that solve complex performance challenges.\n\nOn the side, I build local-first desktop apps, including Personal Finance and Solar Hub.\n\nCurrently, I am expanding my backend and data knowledge by building a personal finance app using Next.js, and SQLite to automate transaction tracking.",
+						"content": "I am Mohtashim Ali, a Frontend Developer and Platform Architect based in Pakistan with over four years of professional experience.\n\nI build fast, optimized, and architecturally sound web applications.\n\nWhat drives me is engineering clean, maintainable systems that solve complex performance challenges.\n\nOn the side, I build local-first desktop apps, including Personal Finance and Solar Hub.\n\nCurrently, I am expanding my backend and data knowledge by building a personal finance app using Next.js and SQLite to automate transaction tracking.",
 						"links": [],
 						"related": [
 							{
@@ -135,7 +135,7 @@
 						"slug": "life",
 						"title": "Life",
 						"order": 1,
-						"content": "Outside of software architecture, I focus on performance-driven hardware and technology optimization.\n\nI play deep high-graphics PC and mobile titles like *Wuthering Waves*, *Punishing: Gray Raven*, and *Arknights: Endfield*.\n\nI benchmarked and assembled a custom AMD Ryzen rig optimized for a 1440p high-refresh-rate monitor.\n\nI also engineered and optimized a 4kW home solar inverter setup with modern lithium battery storage.\n\nCurrently, I am researching EV commuter options from Yadea and Metro. I value family and enjoy planning travel and activities with my wife.",
+						"content": "Outside of software architecture, I focus on performance-driven hardware and technology optimization.\n\nI play deep high-graphics PC and mobile titles like Wuthering Waves, Punishing: Gray Raven, and Arknights: Endfield.\n\nI benchmarked and assembled a custom AMD Ryzen rig optimized for a 1440p high-refresh-rate monitor.\n\nI also engineered and optimized a 4kW home solar inverter setup with modern lithium battery storage.\n\nCurrently, I am researching EV commuter options from Yadea and Metro. I value family and enjoy planning travel and activities with my wife.",
 						"links": []
 					}
 				]
@@ -157,7 +157,7 @@
 						"slug": "university",
 						"title": "University",
 						"order": 2,
-						"content": "I graduated with a B.Sc. in Software Engineering from the University of Engineering & Technology (UET) in 2022.\n\nThe program provided a rigid grounding in data structures, algorithms, and system design patterns.\n\nParallel to my studies, I built and shipped production projects, allowing me to instantly validate academic engineering theory against real-world codebases.",
+						"content": "I graduated with a B.Sc. in Software Engineering from the University of Engineering & Technology (UET) in 2022.\n\nThe program provided a rigorous grounding in data structures, algorithms, and system design patterns.\n\nParallel to my studies, I built and shipped production projects, allowing me to instantly validate academic engineering theory against real-world codebases.",
 						"links": []
 					}
 				]
@@ -187,7 +187,7 @@
 						"slug": "gaming",
 						"title": "Gaming",
 						"order": 1,
-						"content": "I play mechanically deep, high-fidelity titles including *Wuthering Waves*, *Punishing: Gray Raven*, and *Arknights: Endfield*.\n\nI enjoy analyzing combat mechanics, structural optimization, and tweaking engine settings to maximize stable frame rates on my hardware.",
+						"content": "I play mechanically deep, high-fidelity titles including Wuthering Waves, Punishing: Gray Raven, and Arknights: Endfield.\n\nI enjoy analyzing combat mechanics, structural optimization, and tweaking engine settings to maximize stable frame rates on my hardware.",
 						"links": []
 					},
 					{
