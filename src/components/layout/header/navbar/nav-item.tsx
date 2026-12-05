@@ -11,10 +11,7 @@ interface Props extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
 	delay?: string;
 	open?: boolean;
 }
-const 
-
-
-NavItem: FC<Props> = ({
+const NavItem: FC<Props> = ({
 	route,
 	isMobile = false,
 	delay,

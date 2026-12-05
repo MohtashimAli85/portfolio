@@ -66,7 +66,7 @@ const MobileMenu = () => {
 						route={route}
 						onClick={handleClose}
 						isMobile
-						delay={open ? 600 + index * 100 + "ms" : "0ms"}
+						delay={open ? `${600 + index * 100}ms` : "0ms"}
 						open={open}
 					/>
 				))}

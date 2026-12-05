@@ -16,7 +16,7 @@ const SidebarItem = ({ skill }: { skill: SkillItem }) => {
 			params.append(skill.value, "");
 		}
 		const skills = params.toString();
-		console.log("skills", skills); 
+		console.log("skills", skills);
 		router.push(skills ? `/projects?skills=${skills}` : "/projects");
 	};
 	return (

@@ -94,7 +94,7 @@ export function CommentHighlighter({
 	}, [code]);
 
 	return (
-		<div className="overflow-x-auto p-4">
+		<div className={cn("overflow-x-auto p-4", className)}>
 			<pre className=" text-sm leading-6 min-w-full">
 				<code className="block text-theme-foreground">
 					{highlightedLines.map(({ lineNumber, segments }) => (

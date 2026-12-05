@@ -1,4 +1,3 @@
-import React from "react";
 import Github from "@/app/icons/social/github";
 import Linkedin from "@/app/icons/social/linkedin";
 

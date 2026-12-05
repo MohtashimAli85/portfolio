@@ -16,29 +16,31 @@ export interface ButtonProps
 }
 const defaultClassName =
 	"cursor-pointer px-3 py-2 rounded-md transition-colors";
+type ChildProps = { ref?: React.Ref<HTMLElement> } & Record<string, unknown>;
+
+function assignRef<T>(ref: React.Ref<T> | undefined, node: T | null) {
+	if (typeof ref === "function") ref(node);
+	else if (ref) ref.current = node;
+}
+
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 	(
 		{ className, variant = "primary", size, asChild, children, ...props },
 		ref,
 	) => {
-		if (asChild && isValidElement(children)) {
-			// Get the child's existing ref if it has one
-			const childRef = (children as any).ref;
+		if (asChild && isValidElement<ChildProps>(children)) {
+			const childRef = children.props.ref;
 
 			return cloneElement(children, {
 				...props,
 				className: cn(defaultClassName, variants[variant], className),
 				ref: ref
-					? (node: any) => {
-							// Handle both forwarded ref and child's ref
-							if (typeof ref === "function") ref(node);
-							else if (ref) ref.current = node;
-
-							if (typeof childRef === "function") childRef(node);
-							else if (childRef) childRef.current = node;
+					? (node: HTMLElement | null) => {
+							assignRef(ref, node as HTMLButtonElement | null);
+							assignRef(childRef, node);
 						}
 					: childRef,
-			} as any);
+			});
 		}
 
 		return (

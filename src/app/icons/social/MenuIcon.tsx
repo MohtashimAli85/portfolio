@@ -1,8 +1,8 @@
-import React from "react";
-
 const MenuIcon = ({ className }: IconProps) => {
 	return (
 		<svg
+			aria-hidden="true"
+			focusable="false"
 			className={className}
 			xmlns="http://www.w3.org/2000/svg"
 			width="18"
