@@ -122,11 +122,11 @@ export default async function Page({ params }: Props) {
 
 			{detail.stats && detail.stats.length > 0 && (
 				<section aria-label="Key numbers">
-					<dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-theme-stroke ring-1 ring-theme-stroke sm:grid-cols-3 lg:grid-cols-5">
+					<dl className="flex flex-wrap gap-px overflow-hidden rounded-xl bg-theme-stroke ring-1 ring-theme-stroke">
 						{detail.stats.map(({ label, value }) => (
 							<div
 								key={label}
-								className="min-w-0 space-y-1 bg-theme-background p-4"
+								className="min-w-0 grow basis-36 space-y-1 bg-theme-background p-4 sm:basis-40 lg:basis-48"
 							>
 								<dd className="text-xl font-medium wrap-break-word text-theme-heading-foreground">
 									{value}
