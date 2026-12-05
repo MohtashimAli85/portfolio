@@ -121,7 +121,7 @@ export default function Home() {
 						<CodeLink
 							name="githubLink"
 							value="https://github.com/MohtashimAli85"
-							href="https://github.com/MohtashimAli85/portfolio"
+							href={githubUrl}
 							target="_blank"
 							rel="noopener"
 							className="leading-normal"

@@ -212,6 +212,7 @@
 	--color-theme-link-foreground: var(--color-primitive-rose-300);
 	--color-theme-link-hover-foreground: var(--color-primitive-rose-200);
 
+	--color-primary-light: var(--color-primitive-slate-800);
 	--color-primary-background: var(--color-primitive-orange-300);
 	--color-primary-inverted: var(--color-primitive-slate-950);
 	--color-primary-hover: var(--color-primitive-orange-200);
