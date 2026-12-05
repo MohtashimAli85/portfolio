@@ -92,7 +92,7 @@ export default function Home() {
 						</h1>
 						<h2 className="text-xl text-indigo-400 sm:text-2xl md:text-3xl md:text-secondary">
 							{">  "}
-							<Typing text="Frontend Developer" />
+							<Typing text="Lead Frontend Engineer" />
 						</h2>
 						<p className="text-sm text-theme-foreground md:text-base">
 							{"//"} Your Next Dev — 4+ years building production frontends

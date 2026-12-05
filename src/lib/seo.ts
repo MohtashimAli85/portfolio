@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 
 export const siteUrl = "https://mohtashim-ali.netlify.app";
 export const siteName = "Mohtashim Ali";
-export const jobTitle = "Frontend Developer & Platform Architect";
+export const jobTitle = "Lead Frontend Engineer";
 export const siteTitle = `${siteName} — ${jobTitle}`;
 export const siteDescription =
-	"Frontend developer and platform architect with 4+ years building production web applications with Next.js, React and TypeScript.";
+	"Lead frontend engineer with 4+ years building production web applications with Next.js, React and TypeScript.";
 export const siteKeywords = [
 	"Mohtashim Ali",
+	"Lead Frontend Engineer",
 	"Frontend Developer",
-	"Platform Architect",
 	"Next.js",
 	"React",
 	"TypeScript",

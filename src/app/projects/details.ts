@@ -8,8 +8,8 @@ export const projectDetails: ProjectDetail[] = [
 		tagline:
 			"The user portal of an enterprise AI and data-governance platform.",
 		summary:
-			"PromptPrivacy lets organizations use AI across multiple model families on their own data, with privacy, compliance and visibility built in. I have been a frontend engineer on the user portal since August 2023, and lead its architecture today. The code is private, so this page covers the product and my part in it.",
-		role: "Platform Architect (Senior Frontend Developer, then Team Lead from Aug 2024)",
+			"PromptPrivacy lets organizations use AI across multiple model families on their own data, with privacy, compliance and visibility built in. I have been a frontend engineer on the user portal since August 2023, and lead its frontend architecture today. The code is private, so this page covers the product and my part in it.",
+		role: "Lead Frontend Engineer (Senior Frontend Developer from Aug 2023, Team Lead from Aug 2024)",
 		period: "Aug 2023 – Present",
 		status: "In production",
 		highlights: [
@@ -76,7 +76,7 @@ export const projectDetails: ProjectDetail[] = [
 			{
 				heading: "My role",
 				paragraphs: [
-					"I joined the portal team as a frontend engineer in August 2023 at Spark AI, became Team Lead in August 2024 and now work as Platform Architect. With about 1,500 commits I am the second-largest contributor to the codebase.",
+					"I joined the portal team as a frontend engineer in August 2023 at Spark AI, became Team Lead in August 2024 and now own the frontend architecture decisions as Lead Frontend Engineer. With about 1,500 commits I am the second-largest contributor to the codebase.",
 				],
 				bullets: [
 					"Early foundations: Stripe payments and card UI, auth session handling, theming and mobile responsiveness.",

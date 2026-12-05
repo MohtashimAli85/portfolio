@@ -5,8 +5,7 @@ import { Sidebar } from "./components/sidebar";
 
 export const metadata: Metadata = pageMetadata({
 	title: "Contact Me",
-	description:
-		"Get in touch with Mohtashim Ali, a Frontend Developer and Platform Architect.",
+	description: "Get in touch with Mohtashim Ali, a Lead Frontend Engineer.",
 	path: "/contact-me",
 });
 
