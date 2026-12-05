@@ -9,7 +9,7 @@ export const projectDetails: ProjectDetail[] = [
 			"The user portal of an enterprise AI and data-governance platform.",
 		summary:
 			"PromptPrivacy lets organizations use AI across multiple model families on their own data, with privacy, compliance and visibility built in. I have been a frontend engineer on the user portal since August 2023, and lead its frontend architecture today. The code is private, so this page covers the product and my part in it.",
-		role: "Lead Frontend Engineer (Senior Frontend Developer from Aug 2023, Team Lead from Aug 2024)",
+		role: "Lead Frontend Engineer (Senior Frontend Developer from Jul 2023, Team Lead from Aug 2024)",
 		period: "Aug 2023 – Present",
 		status: "In production",
 		highlights: [
