@@ -143,7 +143,7 @@ const CollapsibleBaseTrigger = ({
 			className={cn(
 				"list-none flex text-slate-50 items-center gap-3 cursor-pointer select-none",
 				"hover:text-white transition-colors",
-				"focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-slate-500",
+				"[&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-background",
 				className,
 			)}
 			{...props}

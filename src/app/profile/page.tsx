@@ -10,6 +10,11 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const AboutPage = () => {
-	return <KeyboardShortcuts />;
+	return (
+		<>
+			<h1 className="sr-only">About me</h1>
+			<KeyboardShortcuts />
+		</>
+	);
 };
 export default AboutPage;

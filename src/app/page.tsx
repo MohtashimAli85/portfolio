@@ -20,6 +20,8 @@ interface CodeLinkProps {
 	className?: string;
 }
 
+const TAP_TARGET = "inline-block py-3 -my-3";
+
 function CodeLink({
 	name,
 	value,
@@ -30,8 +32,8 @@ function CodeLink({
 	className,
 }: CodeLinkProps) {
 	return (
-		<h3 className="break-all font-medium text-salmon ">
-			<span className="text-indigo-500">const </span>
+		<p className="break-all font-medium text-salmon ">
+			<span className="text-indigo-400">const </span>
 			<span className="text-teal-400"> {name} </span>
 			<span className="text-white">= </span>
 			<span className="text-theme-link-foreground ">
@@ -45,7 +47,7 @@ function CodeLink({
 					&quot;{value}&quot;
 				</a>
 			</span>
-		</h3>
+		</p>
 	);
 }
 
@@ -73,7 +75,7 @@ export default function Home() {
 				}}
 			/>
 			<div className="flex flex-wrap xl:flex-nowrap gap-4 size-full  ">
-				<div className="relative max-h-127.5 self-center z-0 flex w-full flex-col justify-between xl:basis-1/2 md:space-y-20">
+				<div className="relative max-h-127.5 self-center z-0 flex w-full flex-col justify-between xl:basis-1/2 space-y-6 md:space-y-20">
 					<Shadow color="primary" top={0} left={-15} className=" md:hidden" />
 					<Shadow
 						color="secondary"
@@ -88,7 +90,7 @@ export default function Home() {
 						<h1 className="text-3xl sm:text-4xl leading-tight md:text-5xl lg:text-6xl text-theme-heading-foreground">
 							Mohtashim Ali
 						</h1>
-						<h2 className="text-xl text-indigo-500 sm:text-2xl md:text-3xl md:text-secondary">
+						<h2 className="text-xl text-indigo-400 sm:text-2xl md:text-3xl md:text-secondary">
 							{">  "}
 							<Typing text="Frontend Developer" />
 						</h2>
@@ -104,12 +106,14 @@ export default function Home() {
 							name="resume"
 							value="download.pdf"
 							href="/resume.pdf"
+							className={TAP_TARGET}
 							download="Mohtashim-Ali-Frontend-Developer-Resume.pdf"
 						/>
 						<CodeLink
 							name="email"
 							value="mohtashima85@gmail.com"
 							href="mailto:mohtashima85@gmail.com"
+							className={TAP_TARGET}
 						/>
 						<p className="wrap-break-word text-theme-foreground">
 							{"//"} you can also check it on my GitHub page

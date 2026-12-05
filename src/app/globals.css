@@ -291,6 +291,27 @@
 	body {
 		@apply text-theme-heading-foreground h-full p-1.5 md:p-8 bg-theme-backdrop;
 	}
+	a:focus-visible,
+	button:focus-visible,
+	summary:focus-visible,
+	input:focus-visible,
+	textarea:focus-visible,
+	select:focus-visible,
+	[tabindex]:focus-visible {
+		outline: 2px solid var(--color-primary-background);
+		outline-offset: 2px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		animation-duration: 0.01ms;
+		animation-iteration-count: 1;
+		transition-duration: 0.01ms;
+		scroll-behavior: auto;
+	}
 }
 h1 {
 	/* @apply p-6; */

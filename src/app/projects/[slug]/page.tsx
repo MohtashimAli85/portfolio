@@ -84,7 +84,7 @@ export default async function Page({ params }: Props) {
 		<article className="mx-auto w-full min-w-0 max-w-4xl space-y-10 p-6 md:p-10">
 			<Link
 				href="/projects"
-				className={`inline-flex items-center gap-2 font-mono text-sm text-theme-link-foreground transition-colors hover:text-theme-link-hover-foreground ${FOCUS_RING}`}
+				className={`inline-flex min-h-10 items-center gap-2 font-mono text-sm text-theme-link-foreground transition-colors hover:text-theme-link-hover-foreground ${FOCUS_RING}`}
 			>
 				<span aria-hidden="true">←</span>
 				<span>

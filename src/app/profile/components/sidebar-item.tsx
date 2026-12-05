@@ -22,10 +22,12 @@ export const SidebarItem = ({
 	return (
 		<li className="flex" key={href}>
 			<Link
-				className="size-6 grid place-content-center"
+				className="size-10 grid place-content-center"
 				key={href}
 				href={href}
 				title={name}
+				aria-label={name}
+				aria-current={isActive ? "page" : undefined}
 				onClick={() => {
 					addTab({
 						label,
@@ -34,6 +36,7 @@ export const SidebarItem = ({
 				}}
 			>
 				<Icon
+					aria-hidden="true"
 					data-active={isActive}
 					className={
 						"transition-[color] size-5 data-[active=true]:text-theme-foreground text-slate-500 hover:text-theme-foreground"

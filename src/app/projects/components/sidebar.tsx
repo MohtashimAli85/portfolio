@@ -37,7 +37,7 @@ const skills: SkillItem[] = [
 export const Sidebar = () => {
 	return (
 		<>
-			<h1 className="p-6 md:hidden">_projects</h1>
+			<h1 className="p-6 md:sr-only">_projects</h1>
 			<div className="border-r  md:w-80 md:h-full border-theme-stroke shrink-0 ">
 				<Collapsible defaultOpen>
 					<CollapsibleTrigger>projects</CollapsibleTrigger>

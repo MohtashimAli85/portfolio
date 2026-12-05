@@ -68,7 +68,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
 	return (
 		<article className="flex min-w-0 flex-col gap-2">
 			<div className="flex items-baseline gap-2 text-sm">
-				<span className="font-medium text-indigo-500 text-nowrap">
+				<span className="font-medium text-indigo-400 text-nowrap">
 					{COPY.project} {id}
 				</span>
 				<span className="font-mono text-theme-foreground truncate">
@@ -127,9 +127,13 @@ const ProjectJourneyItem = ({ project }: ProjectJourneyItemProps) => {
 				href={project.url}
 				target="_blank"
 				rel="noreferrer"
-				className="shrink-0 text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
+				className="shrink-0 py-3 pl-3 text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
 			>
 				{COPY.view}
+				<span className="sr-only">
+					{" "}
+					{formatProjectName(project.name)} (opens in a new tab)
+				</span>
 			</a>
 		</div>
 	);

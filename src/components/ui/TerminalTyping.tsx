@@ -1,5 +1,6 @@
 "use client";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { prefersReducedMotion } from "@/lib/utils";
 
 interface TerminalTypingProps {
 	lines: string[];
@@ -106,6 +107,12 @@ export default function TerminalTyping({
 	const [done, setDone] = useState(false);
 
 	useEffect(() => {
+		if (prefersReducedMotion()) {
+			setDisplayedText(fullText);
+			setDone(true);
+			return;
+		}
+
 		let charIndex = 0;
 		const typingInterval = setInterval(() => {
 			charIndex += 1;
@@ -124,9 +131,18 @@ export default function TerminalTyping({
 	return (
 		<div className="w-full mx-auto max-w-md lg:max-w-lg xl:max-w-2xl rounded-lg border border-theme-stroke bg-theme-background/70 backdrop-blur-sm overflow-hidden transition-shadow duration-300 ease-out hover:shadow-[0px_5px_rgba(255,161,173,0.4),0px_10px_rgba(255,161,173,0.3),0px_15px_rgba(255,161,173,0.2),0px_20px_rgba(255,161,173,0.1),0px_25px_rgba(255,161,173,0.05)]">
 			<div className="flex items-center gap-1.5 border-b border-theme-stroke bg-theme-backdrop/40 px-3 py-2.5">
-				<span className="size-2.5 rounded-full bg-red-400/80" />
-				<span className="size-2.5 rounded-full bg-yellow-400/80" />
-				<span className="size-2.5 rounded-full bg-green-400/80" />
+				<span
+					aria-hidden="true"
+					className="size-2.5 rounded-full bg-red-400/80"
+				/>
+				<span
+					aria-hidden="true"
+					className="size-2.5 rounded-full bg-yellow-400/80"
+				/>
+				<span
+					aria-hidden="true"
+					className="size-2.5 rounded-full bg-green-400/80"
+				/>
 				<span className="ml-2 text-xs text-theme-foreground">zsh</span>
 			</div>
 			<div

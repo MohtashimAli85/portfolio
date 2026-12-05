@@ -44,7 +44,7 @@ export default async function Page({ params }: Props) {
 			<FileContent>{item?.content}</FileContent>
 			{links && links.length > 0 && (
 				<div className="mt-6 space-y-3 border-t border-theme-stroke pt-6">
-					<p className="font-mono text-sm text-theme-foreground/60">
+					<p className="font-mono text-sm text-theme-foreground/80">
 						{"//"} recognized publicly by Spark AI
 					</p>
 					<div className="flex flex-wrap gap-3">
@@ -65,7 +65,7 @@ export default async function Page({ params }: Props) {
 			)}
 			{related && related.length > 0 && (
 				<div className="mt-6 space-y-3 border-t border-theme-stroke pt-6">
-					<p className="font-mono text-sm text-theme-foreground/60">
+					<p className="font-mono text-sm text-theme-foreground/80">
 						{"//"} related
 					</p>
 					<div className="flex flex-wrap gap-3">

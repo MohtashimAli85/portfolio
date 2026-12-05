@@ -2,9 +2,12 @@
 
 import nodemailer from "nodemailer";
 
+export type ContactField = "name" | "email" | "message";
+
 export interface ContactFormState {
 	status: "idle" | "success" | "error";
 	message: string;
+	invalid?: ContactField[];
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -17,14 +20,29 @@ export async function sendContactMessage(
 	const email = String(formData.get("email") ?? "").trim();
 	const message = String(formData.get("message") ?? "").trim();
 
-	if (!name || !email || !message) {
-		return { status: "error", message: "Please fill in every field." };
+	const missing = (
+		[
+			["name", name],
+			["email", email],
+			["message", message],
+		] as const
+	)
+		.filter(([, value]) => !value)
+		.map(([field]) => field);
+
+	if (missing.length > 0) {
+		return {
+			status: "error",
+			message: "Please fill in every field.",
+			invalid: missing,
+		};
 	}
 
 	if (!EMAIL_PATTERN.test(email)) {
 		return {
 			status: "error",
 			message: "That email address doesn't look right.",
+			invalid: ["email"],
 		};
 	}
 

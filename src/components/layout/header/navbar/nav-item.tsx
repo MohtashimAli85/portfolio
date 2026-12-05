@@ -31,6 +31,7 @@ const NavItem: FC<Props> = ({
 				animationFillMode: "forwards",
 			}}
 			href={route.href}
+			aria-current={isActive ? "page" : undefined}
 			className={cn(
 				"relative px-7.5 py-3 h-full",
 				isMobile

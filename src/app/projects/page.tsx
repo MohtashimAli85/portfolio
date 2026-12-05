@@ -40,7 +40,7 @@ const Projects = async ({ searchParams }: ProjectsProps) => {
 					<h2 className="mb-6 font-mono text-sm text-muted-foreground">
 						{COPY.featuredProjects}
 					</h2>
-					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+					<div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-6">
 						{featured.map((project) => (
 							<ProjectCard key={project.detail.slug} project={project} />
 						))}

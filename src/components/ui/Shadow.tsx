@@ -39,6 +39,7 @@ const Shadow: FC<Props> = ({
 
 	return (
 		<div
+			aria-hidden="true"
 			style={{ top, left, right, bottom }}
 			className={`absolute opacity-40 blur-[87px] w-[70%] h-[60%] lg:w-1/2 lg:h-1/2 ${bgColor[color]} ${rounded[color]} ${border[color]} ${className}`}
 		></div>

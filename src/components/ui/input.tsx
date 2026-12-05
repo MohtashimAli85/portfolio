@@ -7,7 +7,7 @@ function Input({ className, ...props }: React.ComponentProps<"input">) {
 		<input
 			data-slot="input"
 			className={cn(
-				"w-full rounded-md border border-theme-stroke bg-theme-background px-4 py-3 text-sm text-theme-heading-foreground outline-none transition-colors placeholder:text-theme-foreground/50 focus:border-primary-background md:text-base",
+				"w-full rounded-md border border-theme-stroke bg-theme-background px-4 py-3 text-sm text-theme-heading-foreground transition-colors placeholder:text-theme-foreground/80 focus:border-primary-background aria-invalid:border-semantic-error-background md:text-base",
 				className,
 			)}
 			{...props}

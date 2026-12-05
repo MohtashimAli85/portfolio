@@ -2,10 +2,15 @@ import type { InputHTMLAttributes } from "react";
 
 const Checkbox = (props: InputHTMLAttributes<HTMLInputElement>) => {
 	return (
-		<span className="relative inline-flex h-5 w-5 items-center justify-center border border-theme-stroke rounded overflow-hidden">
-			<input {...props} type="checkbox" className="appearance-none peer" />
+		<span className="relative inline-flex h-5 w-5 items-center justify-center border border-theme-stroke rounded overflow-hidden has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary-background">
+			<input
+				{...props}
+				type="checkbox"
+				className="appearance-none peer focus-visible:outline-none"
+			/>
 			<span className="pointer-events-none absolute h-5 w-5 grid place-content-center text-white opacity-0 peer-checked:opacity-100 peer-checked:bg-theme-foreground">
 				<svg
+					aria-hidden="true"
 					xmlns="http://www.w3.org/2000/svg"
 					width="12"
 					height="12"

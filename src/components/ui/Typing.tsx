@@ -1,6 +1,7 @@
 "use client";
 import type React from "react";
 import { useEffect, useState } from "react";
+import { prefersReducedMotion } from "@/lib/utils";
 
 interface TypeAnimationProps {
 	text: string;
@@ -14,6 +15,11 @@ const TypeAnimation: React.FC<TypeAnimationProps> = ({ text, speed = 63 }) => {
 	const [displayedText, setDisplayedText] = useState("");
 
 	useEffect(() => {
+		if (prefersReducedMotion()) {
+			setDisplayedText(text);
+			return;
+		}
+
 		let cancelled = false;
 		let timeoutId: ReturnType<typeof setTimeout>;
 		const hasMistake = text.length > MISTAKE_INDEX;
@@ -55,8 +61,11 @@ const TypeAnimation: React.FC<TypeAnimationProps> = ({ text, speed = 63 }) => {
 
 	return (
 		<span>
-			{displayedText}
-			<span className="animate-blink">|</span>
+			<span className="sr-only">{text}</span>
+			<span aria-hidden="true">
+				{displayedText}
+				<span className="animate-blink">|</span>
+			</span>
 		</span>
 	);
 };

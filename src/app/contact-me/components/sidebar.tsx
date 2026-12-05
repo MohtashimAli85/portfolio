@@ -32,7 +32,7 @@ const socials: { label: string; href: string }[] = [
 export const Sidebar = () => {
 	return (
 		<>
-			<h1 className="p-6 md:hidden">_contact-me</h1>
+			<h1 className="p-6 md:sr-only">_contact-me</h1>
 			<div className="border-r md:w-80 md:h-full border-theme-stroke shrink-0">
 				<Collapsible defaultOpen>
 					<CollapsibleTrigger>contacts</CollapsibleTrigger>
