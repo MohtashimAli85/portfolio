@@ -7,7 +7,12 @@ import { Sidebar } from "./components/sidebar";
 import { COPY } from "./constants";
 import { projectDetails } from "./details";
 import type { Project } from "./types";
-import { filterBySkills, groupByStage, splitFeatured } from "./utils";
+import {
+	filterBySkills,
+	getCardSpan,
+	groupByStage,
+	splitFeatured,
+} from "./utils";
 
 export const metadata: Metadata = pageMetadata({
 	title: "Projects",
@@ -40,10 +45,16 @@ const Projects = async ({ searchParams }: ProjectsProps) => {
 					<h2 className="mb-6 font-mono text-sm text-muted-foreground">
 						{COPY.featuredProjects}
 					</h2>
-					<div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-6">
-						{featured.map((project) => (
-							<ProjectCard key={project.detail.slug} project={project} />
-						))}
+					<div className="@container">
+						<div className="grid grid-cols-1 gap-6 @2xl:grid-cols-6 @5xl:gap-5">
+							{featured.map((project, index) => (
+								<ProjectCard
+									key={project.detail.slug}
+									project={project}
+									className={getCardSpan(index, featured.length)}
+								/>
+							))}
+						</div>
 					</div>
 					<ProjectJourney projects={filteredArchive} grouped={groupedArchive} />
 				</div>

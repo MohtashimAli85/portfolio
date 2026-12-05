@@ -49,7 +49,7 @@ export const ProjectActions = ({
 	return (
 		<div className={cn("flex flex-wrap items-center gap-2", className)}>
 			{variant === "card" && (
-				<Button variant="primary" asChild>
+				<Button variant="primary" className="min-h-9" asChild>
 					<Link
 						href={`/projects/${detail.slug}`}
 						className={cn("text-sm", FOCUS_RING)}
@@ -60,7 +60,12 @@ export const ProjectActions = ({
 				</Button>
 			)}
 			{actions.map((action) => (
-				<Button key={action.key} variant="secondary" asChild>
+				<Button
+					key={action.key}
+					variant="secondary"
+					className={cn(variant === "card" && "min-h-9")}
+					asChild
+				>
 					<a
 						href={action.href}
 						target="_blank"

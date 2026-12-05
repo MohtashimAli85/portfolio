@@ -11,12 +11,13 @@ import {
 	CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import SidebarItem from "./sidebar-item";
+import { TypeScriptIcon } from "./typescript-icon";
 
 export const iconsMap = {
 	html: <RiHtml5Fill />,
 	css: <RiCss3Fill />,
 	javascript: <RiJavascriptFill />,
-	typescript: <RiJavascriptFill />,
+	typescript: <TypeScriptIcon />,
 	react: <RiReactjsFill />,
 	next: <RiNextjsFill />,
 	// scss: <RiCss3Fill />,
