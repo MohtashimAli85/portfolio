@@ -18,8 +18,8 @@ const contacts: ContactItem[] = [
 		icon: RiMailFill,
 	},
 	{
-		label: "+92 XXX XXXXXXX",
-		href: "tel:+92XXXXXXXXX",
+		label: "+92 347 4692536",
+		href: "tel:+923474692536",
 		icon: RiPhoneFill,
 	},
 ];

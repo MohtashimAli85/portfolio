@@ -212,7 +212,7 @@ export const projectDetails: ProjectDetail[] = [
 			"Personal Finance works like Actual Budget: give every bit of income a job and carry leftovers forward. There is no account, no cloud sync and no server. It started as an Electron app and now ships as a Tauri app for desktop and Android.",
 		role: "Designer and developer",
 		period: "Feb 2026 – Present",
-		status: "Released, v0.3.2",
+		status: "Released",
 		highlights: [
 			"Envelope budgeting with rollover, and overspending carried into next month.",
 			"Encrypted SQLite database; its key and your API keys live in the OS keychain.",
@@ -239,7 +239,6 @@ export const projectDetails: ProjectDetail[] = [
 				"https://github.com/MohtashimAli85/personal-finance/releases/latest",
 		},
 		stats: [
-			{ value: "v0.3.2", label: "latest release" },
 			{ value: "4", label: "platforms" },
 			{ value: "Encrypted", label: "SQLite storage" },
 		],
@@ -269,7 +268,7 @@ export const projectDetails: ProjectDetail[] = [
 	{
 		slug: "automojo",
 		title: "AutoMojo",
-		kind: "personal",
+		kind: "client",
 		tagline:
 			"A management system for car dealerships and garages: estimates, inventory and orders.",
 		summary:

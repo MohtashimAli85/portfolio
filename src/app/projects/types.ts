@@ -10,7 +10,7 @@ export type Project = {
 	stage?: ProjectStage;
 };
 
-export type ProjectKind = "work" | "personal";
+export type ProjectKind = "work" | "personal" | "client";
 
 export type ProjectLinks = {
 	github?: string;

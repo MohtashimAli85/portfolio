@@ -82,6 +82,7 @@ export const ProjectActions = ({
 const kindStyles = {
 	work: "border-orange-300/40 text-orange-300",
 	personal: "border-teal-300/40 text-teal-300",
+	client: "border-sky-300/40 text-sky-300",
 } as const satisfies Record<ProjectKind, string>;
 
 export const KindBadge = ({ kind }: { kind: ProjectKind }) => (
