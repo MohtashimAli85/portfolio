@@ -9,3 +9,54 @@ export type Project = {
 	featured?: boolean;
 	stage?: ProjectStage;
 };
+
+export type ProjectKind = "work" | "personal";
+
+export type ProjectLinks = {
+	github?: string;
+	live?: string;
+	console?: string;
+	download?: string;
+	docs?: string;
+};
+
+export type ProjectStat = {
+	label: string;
+	value: string;
+};
+
+export type ProjectSection = {
+	heading: string;
+	paragraphs?: string[];
+	bullets?: string[];
+};
+
+export type ProjectImage = {
+	src: string;
+	alt: string;
+	caption?: string;
+};
+
+export type ProjectDetail = {
+	slug: string;
+	title: string;
+	kind: ProjectKind;
+	tagline: string;
+	summary: string;
+	role: string;
+	period: string;
+	status: string;
+	highlights: string[];
+	stack: string[];
+	links: ProjectLinks;
+	languages?: string[];
+	stats?: ProjectStat[];
+	sections?: ProjectSection[];
+	images?: ProjectImage[];
+};
+
+export type FeaturedProject = {
+	id: number;
+	detail: ProjectDetail;
+	repo?: Project;
+};

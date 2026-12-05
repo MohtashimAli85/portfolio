@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import {
 	Collapsible,
@@ -16,7 +15,8 @@ import {
 	formatStageTitle,
 	STAGES,
 } from "../constants";
-import type { Project, ProjectStage } from "../types";
+import type { FeaturedProject, Project, ProjectStage } from "../types";
+import { KindBadge, ProjectActions, StackChips } from "./project-actions";
 import { type IconKey, iconsMap } from "./sidebar";
 
 type ProjectLanguageIconsProps = {
@@ -56,38 +56,57 @@ const ProjectLanguageIcons = ({
 };
 
 type ProjectCardProps = {
-	project: Project;
+	project: FeaturedProject;
 };
 
+const CARD_HIGHLIGHTS = 3;
+const CARD_STACK_CHIPS = 6;
+
 export const ProjectCard = ({ project }: ProjectCardProps) => {
+	const { id, detail, repo } = project;
+
 	return (
-		<div className="flex flex-col gap-2">
+		<article className="flex min-w-0 flex-col gap-2">
 			<div className="flex items-baseline gap-2 text-sm">
 				<span className="font-medium text-indigo-500 text-nowrap">
-					{COPY.project} {project.id}
+					{COPY.project} {id}
 				</span>
-				<span className="font-mono text-muted-foreground truncate">
-					{formatProjectName(project.name, true)}
+				<span className="font-mono text-theme-foreground truncate">
+					{formatProjectName(detail.slug, true)}
 				</span>
 			</div>
 			<Card className="h-full">
-				<CardContent>
-					<ProjectLanguageIcons languages={project.language} reverse />
+				<CardContent className="flex flex-1 flex-col gap-4">
+					<div className="flex items-center justify-between gap-3">
+						<ProjectLanguageIcons
+							languages={repo?.language ?? detail.languages}
+							reverse
+						/>
+						<KindBadge kind={detail.kind} />
+					</div>
+					<div className="space-y-1">
+						<h3 className="text-base font-medium wrap-break-word text-theme-heading-foreground">
+							{detail.title}
+						</h3>
+						<p className="text-theme-foreground">{detail.tagline}</p>
+					</div>
+					<ul className="space-y-1.5 text-sm text-theme-foreground">
+						{detail.highlights.slice(0, CARD_HIGHLIGHTS).map((highlight) => (
+							<li key={highlight} className="flex gap-2">
+								<span aria-hidden="true" className="text-indigo-400">
+									›
+								</span>
+								<span className="min-w-0">{highlight}</span>
+							</li>
+						))}
+					</ul>
+					<StackChips items={detail.stack} limit={CARD_STACK_CHIPS} />
 				</CardContent>
 				<CardFooter>
-					<Button variant="secondary" asChild>
-						<a
-							href={project.url}
-							target="_blank"
-							rel="noreferrer"
-							className="text-sm"
-						>
-							{COPY.viewProject}
-						</a>
-					</Button>
+					<ProjectActions detail={detail} variant="card" />
 				</CardFooter>
 			</Card>
-		</div>
+		</article>
 	);
 };
 

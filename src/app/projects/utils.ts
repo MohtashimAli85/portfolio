@@ -1,5 +1,10 @@
 import { STAGE_ORDER } from "./constants";
-import type { Project, ProjectStage } from "./types";
+import type {
+	FeaturedProject,
+	Project,
+	ProjectDetail,
+	ProjectStage,
+} from "./types";
 
 const HTML_CSS_LANGS = new Set(["html", "css", "scss"]);
 const JS_LANGS = new Set(["javascript", "typescript"]);
@@ -21,9 +26,21 @@ export function getProjectStage(project: Project): ProjectStage {
 	return "html-css";
 }
 
-export function splitFeatured(projects: Project[]) {
-	const featured = projects.filter((p) => p.featured);
-	const archive = projects.filter((p) => !p.featured);
+export function splitFeatured(projects: Project[], details: ProjectDetail[]) {
+	const reposByName = new Map(
+		projects.map((project) => [project.name, project]),
+	);
+	const featuredSlugs = new Set(details.map((detail) => detail.slug));
+
+	const featured: FeaturedProject[] = details.map((detail, index) => ({
+		id: index + 1,
+		detail,
+		repo: reposByName.get(detail.slug),
+	}));
+	const archive = projects.filter(
+		(project) => !project.featured && !featuredSlugs.has(project.name),
+	);
+
 	return { featured, archive };
 }
 

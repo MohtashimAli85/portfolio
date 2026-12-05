@@ -1,5 +1,24 @@
 [
 	{
+		"name": "solar-hub",
+		"url": "https://github.com/MohtashimAli85/solar-hub",
+		"language": ["react", "react-dom", "typescript"],
+		"dependency": [
+			"@base-ui/react",
+			"@tanstack/react-query",
+			"@tauri-apps/api",
+			"@tauri-apps/plugin-opener",
+			"class-variance-authority",
+			"lucide-react",
+			"qrcode.react",
+			"recharts",
+			"shadcn",
+			"tailwindcss",
+			"tw-animate-css"
+		],
+		"featured": true
+	},
+	{
 		"name": "portfolio",
 		"url": "https://github.com/MohtashimAli85/portfolio",
 		"language": ["next", "react", "react-dom"],
