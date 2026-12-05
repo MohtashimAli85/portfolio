@@ -1,11 +1,20 @@
+import type { Metadata } from "next";
 import { TabProvider } from "@/components/ui/tabs";
 import repos from "@/data/github-repos.json";
+import { pageMetadata } from "@/lib/seo";
 import ProjectJourney, { ProjectCard } from "./components/project-journey";
 import { Sidebar } from "./components/sidebar";
 import { COPY } from "./constants";
 import { projectDetails } from "./details";
 import type { Project } from "./types";
 import { filterBySkills, groupByStage, splitFeatured } from "./utils";
+
+export const metadata: Metadata = pageMetadata({
+	title: "Projects",
+	description:
+		"Projects by Mohtashim Ali: the PromptPrivacy user portal, Solar Hub, Personal Finance and other Next.js, React and Tauri work.",
+	path: "/projects",
+});
 
 interface ProjectsProps {
 	searchParams: Promise<{

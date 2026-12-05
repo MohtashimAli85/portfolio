@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ContactForm } from "./components/contact-form";
 import { Sidebar } from "./components/sidebar";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
 	title: "Contact Me",
 	description:
-		"Get in touch with Mohtashim Ali, a Senior Frontend Developer and Platform Architect.",
-};
+		"Get in touch with Mohtashim Ali, a Frontend Developer and Platform Architect.",
+	path: "/contact-me",
+});
 
 const ContactMe = () => {
 	return (

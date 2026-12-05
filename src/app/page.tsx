@@ -1,3 +1,11 @@
+import {
+	githubUrl,
+	jobTitle,
+	linkedinUrl,
+	siteDescription,
+	siteName,
+	siteUrl,
+} from "@/lib/seo";
 import KeyboardShortcuts from "../components/ui/KeyboardShortcuts";
 import Shadow from "../components/ui/Shadow";
 import TerminalTyping from "../components/ui/TerminalTyping";
@@ -42,9 +50,29 @@ function CodeLink({
 	);
 }
 
+const personJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: siteName,
+	jobTitle,
+	description: siteDescription,
+	url: siteUrl,
+	sameAs: [githubUrl, linkedinUrl],
+	worksFor: { "@type": "Organization", name: "Spark AI" },
+	address: { "@type": "PostalAddress", addressCountry: "PK" },
+	knowsAbout: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+};
+
 export default function Home() {
 	return (
 		<section className="flex h-full items-center px-5 py-20 lg:ml-80 lg:mr-40.5 xl:px-0  md:py-24 ">
+			<script
+				type="application/ld+json"
+				// biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD with "<" escaped
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+				}}
+			/>
 			<div className="flex flex-wrap xl:flex-nowrap gap-4 size-full  ">
 				<div className="relative max-h-127.5 self-center z-0 flex w-full flex-col justify-between xl:basis-1/2 md:space-y-20">
 					<Shadow color="primary" top={0} left={-15} className=" md:hidden" />

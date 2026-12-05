@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { excerpt, pageMetadata } from "@/lib/seo";
 import {
 	KindBadge,
 	ProjectActions,
@@ -25,10 +26,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const detail = getProjectDetail(slug);
 	if (!detail) return {};
 
-	return {
+	const cover = detail.images?.[0];
+
+	return pageMetadata({
 		title: detail.title,
-		description: `${detail.tagline} ${detail.summary}`,
-	};
+		description: excerpt(`${detail.tagline} ${detail.summary}`),
+		path: `/projects/${slug}`,
+		images: [
+			cover
+				? {
+						url: cover.src,
+						width: cover.width,
+						height: cover.height,
+						alt: cover.alt,
+					}
+				: {
+						url: `/projects/${slug}/opengraph-image`,
+						width: 1200,
+						height: 630,
+						alt: detail.title,
+					},
+		],
+	});
 }
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (

@@ -7,6 +7,7 @@ import {
 	type ProfileCategories,
 	profileItemMap,
 } from "@/lib/portfolio";
+import { capitalize, excerpt, pageMetadata } from "@/lib/seo";
 
 type Props = {
 	params: Promise<{ category: ProfileCategories; slug: string }>;
@@ -21,13 +22,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { category, slug } = await params;
 
-	const item = profileItemMap[category][slug];
-	const description = item?.content.replace(/\s+/g, " ").slice(0, 160);
+	const item = profileItemMap[category]?.[slug];
+	if (!item) return {};
 
-	return {
-		title: item?.title || "Portfolio",
-		description,
-	};
+	return pageMetadata({
+		title: `${item.title} (${capitalize(category)})`,
+		description: excerpt(item.content),
+		path: `/profile/${category}/${slug}`,
+	});
 }
 
 export default async function Page({ params }: Props) {

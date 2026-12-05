@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { Fira_Code } from "next/font/google";
 import "./globals.css";
+import {
+	siteDescription,
+	siteKeywords,
+	siteName,
+	siteTitle,
+	siteUrl,
+} from "@/lib/seo";
 import Layout from "../components/layout";
 
 const fira_code = Fira_Code({
@@ -8,24 +15,40 @@ const fira_code = Fira_Code({
 	weight: ["300", "400", "500", "700"],
 });
 
-const description =
-	"Senior Frontend Developer & Team Lead with 4+ years building production Next.js, TypeScript, and Tailwind CSS platforms.";
-
 export const metadata: Metadata = {
+	metadataBase: new URL(siteUrl),
 	title: {
-		default: "Mohtashim Ali — Senior Frontend Developer",
-		template: "%s | Mohtashim Ali",
+		default: siteTitle,
+		template: `%s | ${siteName}`,
 	},
-	description,
+	description: siteDescription,
+	applicationName: siteName,
+	keywords: siteKeywords,
+	authors: [{ name: siteName, url: siteUrl }],
+	creator: siteName,
+	alternates: { canonical: "/" },
 	openGraph: {
-		title: "Mohtashim Ali — Senior Frontend Developer",
-		description,
 		type: "website",
+		siteName,
+		locale: "en_US",
+		url: "/",
+		title: siteTitle,
+		description: siteDescription,
 	},
 	twitter: {
-		card: "summary",
-		title: "Mohtashim Ali — Senior Frontend Developer",
-		description,
+		card: "summary_large_image",
+		title: siteTitle,
+		description: siteDescription,
+	},
+	robots: {
+		index: true,
+		follow: true,
+		googleBot: {
+			index: true,
+			follow: true,
+			"max-image-preview": "large",
+			"max-snippet": -1,
+		},
 	},
 };
 
