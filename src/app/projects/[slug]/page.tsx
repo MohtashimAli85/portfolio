@@ -148,19 +148,18 @@ export default async function Page({ params }: Props) {
 			{detail.images && detail.images.length > 0 && (
 				<section>
 					<SectionHeading>{COPY.gallery}</SectionHeading>
-					<ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
+					<ul className="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
 						{detail.images.map((image) => (
-							<li key={image.src}>
+							<li key={image.src} className="min-w-0">
 								<figure className="space-y-2">
-									<div className="relative aspect-video overflow-hidden rounded-xl ring-1 ring-theme-stroke">
-										<Image
-											src={image.src}
-											alt={image.alt}
-											fill
-											sizes="(max-width: 768px) 100vw, 50vw"
-											className="object-cover"
-										/>
-									</div>
+									<Image
+										src={image.src}
+										alt={image.alt}
+										width={image.width}
+										height={image.height}
+										sizes="(max-width: 768px) 100vw, 50vw"
+										className="h-auto w-full rounded-xl ring-1 ring-theme-stroke"
+									/>
 									{image.caption && (
 										<figcaption className="text-sm text-theme-foreground">
 											{image.caption}

@@ -94,6 +94,38 @@ export const projectDetails: ProjectDetail[] = [
 				],
 			},
 		],
+		images: [
+			{
+				src: "/projects/promptprivacy/ctem-executive-dashboard.webp",
+				alt: "PromptPrivacy CTEM executive dashboard showing vulnerability severity, CVE status and a trend chart",
+				width: 1600,
+				height: 1000,
+				caption:
+					"CTEM executive dashboard: vulnerability severity, CVE status and trend",
+			},
+			{
+				src: "/projects/promptprivacy/agent-studio.webp",
+				alt: "PromptPrivacy Agent Studio showing a marketplace of AI agents grouped by category",
+				width: 1920,
+				height: 911,
+				caption: "Agent Studio: agent marketplace grouped by category",
+			},
+			{
+				src: "/projects/promptprivacy/data-classification.webp",
+				alt: "PromptPrivacy Cognitive Storage page showing data classification progress and an ontology breakdown",
+				width: 1895,
+				height: 1387,
+				caption:
+					"Cognitive Storage: data classification progress and ontology breakdown",
+			},
+			{
+				src: "/projects/promptprivacy/scans-discovery.webp",
+				alt: "PromptPrivacy Scans and Discovery page showing findings by risk level and asset discovery",
+				width: 1600,
+				height: 1000,
+				caption: "Scans & Discovery: findings by risk and asset discovery",
+			},
+		],
 	},
 	{
 		slug: "solar-hub",
