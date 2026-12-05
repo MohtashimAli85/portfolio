@@ -12,6 +12,13 @@ export interface ContactFormState {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const escapeHtml = (value: string) =>
+	value
+		.replace(/&/g, "&amp;")
+		.replace(/</g, "&lt;")
+		.replace(/>/g, "&gt;")
+		.replace(/"/g, "&quot;");
+
 export async function sendContactMessage(
 	_prevState: ContactFormState,
 	formData: FormData,
@@ -69,7 +76,7 @@ export async function sendContactMessage(
 			to: user,
 			subject: `New message from ${name}`,
 			text: message,
-			html: `<p><strong>From:</strong> ${name} (${email})</p><p>${message.replace(/\n/g, "<br/>")}</p>`,
+			html: `<p><strong>From:</strong> ${escapeHtml(name)} (${escapeHtml(email)})</p><p>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>`,
 		});
 	} catch (error) {
 		console.error("Failed to send contact message", error);
