@@ -54,6 +54,7 @@ export const projectDetails: ProjectDetail[] = [
 			docs: "https://docs.promptprivacy.com",
 		},
 		stats: [
+			{ value: "2,753", label: "contributions in 2026" },
 			{ value: "~200", label: "routes" },
 			{ value: "~1,500", label: "commits" },
 			{ value: "4", label: "locales" },

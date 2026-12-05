@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/tailwind.util";
 
 const FEATURED_SLUG = "promptprivacy";
-const STAT_LABELS = ["routes", "commits", "years"];
+const STAT_LABELS = ["contributions in 2026", "commits", "years"];
 
 export default function FeaturedWork({ className }: { className?: string }) {
 	const detail = projectDetails.find(({ slug }) => slug === FEATURED_SLUG);
@@ -77,7 +77,9 @@ export default function FeaturedWork({ className }: { className?: string }) {
 							<dd className="font-semibold text-lg text-primary-background 2xl:text-xl">
 								{value}
 							</dd>
-							<dt className="text-theme-foreground text-xs">{label}</dt>
+							<dt className="text-balance text-theme-foreground text-xs">
+								{label}
+							</dt>
 						</div>
 					))}
 				</dl>
