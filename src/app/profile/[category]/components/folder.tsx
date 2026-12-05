@@ -21,11 +21,11 @@ interface FolderProps {
 }
 
 const Folder = ({ label, color, files, hrefs }: FolderProps) => {
-	const { includes, pathname } = useActivePath();
+	const { includes } = useActivePath();
 	const isActive = includes(hrefs);
 	return (
 		<CollapsibleSub defaultOpen={isActive}>
-			<CollapsibleSubTrigger aria-activedescendant={pathname}>
+			<CollapsibleSubTrigger className="py-2.5 md:py-0.5">
 				<div className="flex gap-2 items-center">
 					<RiFolder2Fill
 						className={`h-4 w-4 fill-current ${color}`}
@@ -55,7 +55,7 @@ const EditorFile = ({ href, label }: { href: Route; label: string }) => {
 			onClick={handleClick}
 			href={href}
 			data-active={isActive}
-			className="flex pl-7 items-center gap-1 py-0.5 text-slate-400 hover:text-slate-300 transition-colors data-[active=true]:text-slate-300 hover:bg-theme-foreground/20"
+			className="flex pl-7 items-center gap-1 py-2.5 md:py-0.5 text-slate-400 hover:text-slate-300 transition-colors data-[active=true]:text-slate-300 hover:bg-theme-foreground/20"
 		>
 			<RiMarkdownFill className="size-4" />
 			<span>{label}</span>

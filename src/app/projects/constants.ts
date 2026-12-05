@@ -6,7 +6,20 @@ export const COPY = {
 	viewProject: "view-project",
 	view: "view",
 	project: "Project",
+	details: "details",
+	github: "github",
+	live: "live",
+	console: "open-app",
+	download: "download",
+	docs: "docs",
+	backToProjects: "_projects",
+	highlights: "highlights",
+	stack: "stack",
+	gallery: "gallery",
 } as const;
+
+export const FOCUS_RING =
+	"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400";
 
 export const PROJECT_NAME_PREFIX = "_";
 

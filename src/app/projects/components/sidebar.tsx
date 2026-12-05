@@ -11,12 +11,13 @@ import {
 	CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import SidebarItem from "./sidebar-item";
+import { TypeScriptIcon } from "./typescript-icon";
 
 export const iconsMap = {
 	html: <RiHtml5Fill />,
 	css: <RiCss3Fill />,
 	javascript: <RiJavascriptFill />,
-	typescript: <RiJavascriptFill />,
+	typescript: <TypeScriptIcon />,
 	react: <RiReactjsFill />,
 	next: <RiNextjsFill />,
 	// scss: <RiCss3Fill />,
@@ -37,8 +38,8 @@ const skills: SkillItem[] = [
 export const Sidebar = () => {
 	return (
 		<>
-			<h1 className="p-6 md:hidden">_projects</h1>
-			<div className="border-r  md:w-80 md:h-full border-theme-stroke shrink-0 ">
+			<h1 className="p-6 md:sr-only">_projects</h1>
+			<div className="relative shrink-0 border-r border-theme-stroke md:h-full md:w-80 md:overflow-y-auto">
 				<Collapsible defaultOpen>
 					<CollapsibleTrigger>projects</CollapsibleTrigger>
 					<CollapsibleContent className="space-y-1 p-3">

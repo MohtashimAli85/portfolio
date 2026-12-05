@@ -178,7 +178,7 @@ export const Tab = ({ label, value }: TabProps) => {
 			</Link>
 			<button
 				type="button"
-				className="cursor-pointer pr-3"
+				className="cursor-pointer py-3 pr-3 pl-1"
 				onClick={handleClose}
 				aria-label={`Close ${label}`}
 			>

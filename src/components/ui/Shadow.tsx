@@ -1,50 +1,49 @@
-import React, { FC } from "react";
+import type { FC } from "react";
 
 interface Props {
-  color: "primary" | "secondary" | "secondary2";
-  width?: number;
-  height?: number;
-  top?: number | "unset";
-  left?: number | "unset";
-  right?: number | "unset";
-  bottom?: number | "unset";
-  className?: string;
+	color: "primary" | "secondary" | "secondary2";
+	top?: number | "unset";
+	left?: number | "unset";
+	right?: number | "unset";
+	bottom?: number | "unset";
+	className?: string;
 }
 
 const Shadow: FC<Props> = ({
-  className = "",
-  color,
-  top = "unset",
-  left = "unset",
-  right = "unset",
-  bottom = "unset",
+	className = "",
+	color,
+	top = "unset",
+	left = "unset",
+	right = "unset",
+	bottom = "unset",
 }) => {
-  const bgColor = {
-    primary:
-      "radial-gradient(circle at 50% 50%, rgb(67, 217, 173), rgba(76, 0, 255, 0))",
-    secondary:
-      "radial-gradient(circle at 50% 50%, rgb(77, 91, 206), rgba(76, 0, 255, 0))",
-    secondary2: "bg-secondary",
-  };
+	const bgColor = {
+		primary: "bg-[#00D5BE]",
+		secondary: "bg-[#615FFF]",
+		secondary2: "bg-secondary",
+	};
 
-  const rounded = {
-    primary: "rounded-tr-[50%] rounded-bl-[50%]",
-    secondary: "rounded-br-[50%] rounded-bl-[50%]",
-    secondary2: "rounded-br-[50%] rounded-bl-[50%]",
-  };
+	const rounded = {
+		primary: "rounded-tr-[50%] rounded-bl-[50%]",
+		secondary: "rounded-br-[50%] rounded-bl-[50%]",
+		secondary2: "rounded-br-[50%] rounded-bl-[50%]",
+	};
 
-  return (
-    <div
-      style={{
-        top,
-        left,
-        right,
-        bottom,
-        background: bgColor[color],
-      }}
-      className={`absolute opacity-50 blur-[70px] w-[70%] h-[60%]   ${rounded[color]} ${className}`}
-    ></div>
-  );
+	// opacity-40 + blur-[87px] match the Figma spec's exact token values;
+	// the green blob also carries Figma's 1px solid black border.
+	const border = {
+		primary: "border border-black",
+		secondary: "",
+		secondary2: "",
+	};
+
+	return (
+		<div
+			aria-hidden="true"
+			style={{ top, left, right, bottom }}
+			className={`absolute opacity-40 blur-[87px] w-[70%] h-[60%] lg:w-1/2 lg:h-1/2 ${bgColor[color]} ${rounded[color]} ${border[color]} ${className}`}
+		></div>
+	);
 };
 
 export default Shadow;

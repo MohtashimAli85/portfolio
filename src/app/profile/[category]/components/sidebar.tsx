@@ -23,7 +23,7 @@ export const Sidebar = ({ category: currentCategory }: Props) => {
 
 	return (
 		<>
-			<div className="border-r w-63 h-full border-theme-stroke shrink-0 hidden md:block">
+			<div className="relative hidden h-full w-63 shrink-0 overflow-y-auto border-r border-theme-stroke md:block">
 				<Collapsible defaultOpen>
 					<CollapsibleTrigger>{currentCategory}-info</CollapsibleTrigger>
 					<CollapsibleContent className="mt- space-y-1 ">
@@ -47,7 +47,7 @@ export const Sidebar = ({ category: currentCategory }: Props) => {
 				</Collapsible>
 			</div>
 			<div className="md:hidden">
-				<h1>_about-me</h1>
+				<h1 className="px-6 py-4 md:sr-only">_about-me</h1>
 				<div>
 					{profileDataList.map(([category, folders]) => {
 						return (

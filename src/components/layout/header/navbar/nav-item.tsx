@@ -2,7 +2,7 @@ import Link from "next/link";
 import type React from "react";
 import type { FC } from "react";
 import useActivePath from "@/hooks/use-active-path";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/tailwind.util";
 import type { NavbarRoute } from "./routes";
 
 interface Props extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -31,6 +31,7 @@ const NavItem: FC<Props> = ({
 				animationFillMode: "forwards",
 			}}
 			href={route.href}
+			aria-current={isActive ? "page" : undefined}
 			className={cn(
 				"relative px-7.5 py-3 h-full",
 				isMobile

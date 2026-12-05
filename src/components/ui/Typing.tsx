@@ -1,56 +1,73 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import type React from "react";
+import { useEffect, useState } from "react";
+import { prefersReducedMotion } from "@/lib/utils";
 
 interface TypeAnimationProps {
-  text: string;
-  speed?: number;
+	text: string;
+	speed?: number;
 }
 
+const MISTAKE_INDEX = 2;
+const MISTAKE_CHAR = "n";
+
 const TypeAnimation: React.FC<TypeAnimationProps> = ({ text, speed = 63 }) => {
-  const [displayedText, setDisplayedText] = useState("");
-  const [charIndex, setCharIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [mistakeMade, setMistakeMade] = useState(false);
-  const mistakeChar = "n";
+	const [displayedText, setDisplayedText] = useState("");
 
-  useEffect(() => {
-    const handleTyping = () => {
-      if (!isDeleting) {
-        if (charIndex < text.length) {
-          if (charIndex === 2 && !mistakeMade) {
-            setDisplayedText((prev) => prev + mistakeChar);
-            setCharIndex((prev) => prev + 1);
-            setMistakeMade(true);
-            setTimeout(() => setIsDeleting(true), 500);
-          } else if (!mistakeMade) {
-            setDisplayedText((prev) => prev + text[charIndex]);
-            setCharIndex((prev) => prev + 1);
-          }
-        } else {
-          clearInterval(typingInterval);
-        }
-      } else {
-        if (displayedText.endsWith(mistakeChar)) {
-          setDisplayedText((prev) => prev.slice(0, -1));
-          setTimeout(() => {
-            setMistakeMade(false);
-            setIsDeleting(false);
-            setDisplayedText((prev) => prev + text[charIndex - 1]);
-          }, speed + 200);
-        }
-      }
-    };
+	useEffect(() => {
+		if (prefersReducedMotion()) {
+			setDisplayedText(text);
+			return;
+		}
 
-    const typingInterval = setInterval(handleTyping, speed);
-    return () => clearInterval(typingInterval);
-  }, [text, speed, charIndex, isDeleting, mistakeMade, displayedText]);
+		let cancelled = false;
+		let timeoutId: ReturnType<typeof setTimeout>;
+		const hasMistake = text.length > MISTAKE_INDEX;
 
-  return (
-    <span>
-      {displayedText}
-      <span className="animate-blink">|</span>
-    </span>
-  );
+		const schedule = (fn: () => void, delay: number) => {
+			timeoutId = setTimeout(() => {
+				if (!cancelled) fn();
+			}, delay);
+		};
+
+		const typeFrom = (index: number) => {
+			if (index >= text.length) return;
+			const typedSoFar = text.slice(0, index + 1);
+			setDisplayedText(typedSoFar);
+
+			// deliberate, self-corrected "typo" for personality — only once, early in the string
+			if (hasMistake && index === MISTAKE_INDEX) {
+				schedule(() => {
+					setDisplayedText(typedSoFar + MISTAKE_CHAR);
+					schedule(() => {
+						setDisplayedText(typedSoFar);
+						schedule(() => typeFrom(index + 1), speed);
+					}, 500);
+				}, speed);
+				return;
+			}
+
+			schedule(() => typeFrom(index + 1), speed);
+		};
+
+		setDisplayedText("");
+		schedule(() => typeFrom(0), speed);
+
+		return () => {
+			cancelled = true;
+			clearTimeout(timeoutId);
+		};
+	}, [text, speed]);
+
+	return (
+		<span>
+			<span className="sr-only">{text}</span>
+			<span aria-hidden="true">
+				{displayedText}
+				<span className="animate-blink">|</span>
+			</span>
+		</span>
+	);
 };
 
 export default TypeAnimation;

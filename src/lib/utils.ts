@@ -14,3 +14,7 @@ export function objectToArray<T extends object, K extends string>(
 		...value,
 	})) as unknown as (T & Record<K, string>)[];
 }
+
+export const prefersReducedMotion = () =>
+	typeof window !== "undefined" &&
+	window.matchMedia("(prefers-reduced-motion: reduce)").matches;

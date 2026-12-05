@@ -7,29 +7,28 @@ const SidebarItem = ({ skill }: { skill: SkillItem }) => {
 	const searchParams = useSearchParams();
 	const router = useRouter();
 	const skills = searchParams.get("skills");
-	const isActive = skills?.includes(skill.value);
+	const isActive = Boolean(skills?.includes(skill.value));
 	const handleCheckboxChange = () => {
-		const newSkills = skills ? skills.split(",") : [];
+		const params = new URLSearchParams(searchParams.get("skills") || "");
 		if (isActive) {
-			newSkills.splice(newSkills.indexOf(skill.value), 1);
+			params.delete(skill.value);
 		} else {
-			newSkills.push(skill.value);
+			params.append(skill.value, "");
 		}
-		router.push(`/projects?skills=${newSkills.join(",")}`);
+		const skills = params.toString();
+		router.push(skills ? `/projects?skills=${skills}` : "/projects");
 	};
 	return (
 		<label
 			htmlFor={skill.value}
 			key={skill.value}
 			className="p-3 flex items-center cursor-pointer select-none gap-2.5"
-			onClick={handleCheckboxChange}
-			onKeyDown={(e) => {
-				if (e.key === "Enter" || e.key === " ") {
-					handleCheckboxChange();
-				}
-			}}
 		>
-			<Checkbox id={skill.value} defaultChecked={isActive} />
+			<Checkbox
+				id={skill.value}
+				defaultChecked={isActive}
+				onChange={handleCheckboxChange}
+			/>
 			<span className="[&>svg]:size-6 flex items-center gap-2 [&>svg]:text-slate-500">
 				{iconsMap[skill.value]}
 				{skill.label}
