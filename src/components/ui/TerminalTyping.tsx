@@ -11,6 +11,7 @@ interface LineLink {
 	start: number;
 	end: number;
 	href: string;
+	label: string;
 }
 
 interface ParsedLine {
@@ -36,6 +37,7 @@ function parseLine(line: string): ParsedLine {
 			start: display.length,
 			end: display.length + label.length,
 			href,
+			label,
 		});
 		display += label;
 		lastIndex = matchIndex + full.length;
@@ -46,20 +48,26 @@ function parseLine(line: string): ParsedLine {
 }
 
 function renderWithLinks(text: string, links: LineLink[]): ReactNode {
-	if (links.length === 0) return text;
+	if (links.length === 0) return <span aria-hidden="true">{text}</span>;
 
 	const nodes: ReactNode[] = [];
 	let cursor = 0;
 
 	for (const link of links) {
 		if (link.start >= text.length) break; // link hasn't started typing in yet
-		if (link.start > cursor) nodes.push(text.slice(cursor, link.start));
+		if (link.start > cursor)
+			nodes.push(
+				<span key={`${cursor}-text`} aria-hidden="true">
+					{text.slice(cursor, link.start)}
+				</span>,
+			);
 
 		const end = Math.min(link.end, text.length);
 		nodes.push(
 			<a
 				key={link.href}
 				href={link.href}
+				aria-label={link.label}
 				target="_blank"
 				rel="noopener noreferrer"
 				className="text-theme-link-foreground underline underline-offset-2 hover:text-theme-link-hover-foreground"
@@ -69,7 +77,12 @@ function renderWithLinks(text: string, links: LineLink[]): ReactNode {
 		);
 		cursor = end;
 	}
-	if (cursor < text.length) nodes.push(text.slice(cursor));
+	if (cursor < text.length)
+		nodes.push(
+			<span key={`${cursor}-tail`} aria-hidden="true">
+				{text.slice(cursor)}
+			</span>,
+		);
 
 	return nodes;
 }
@@ -78,8 +91,12 @@ function Line({ text, links }: { text: string; links: LineLink[] }) {
 	if (text.startsWith("$ ")) {
 		return (
 			<>
-				<span className="text-emerald-400">$</span>
-				<span className="text-theme-heading-foreground">{text.slice(1)}</span>
+				<span aria-hidden="true" className="text-emerald-400">
+					$
+				</span>
+				<span aria-hidden="true" className="text-theme-heading-foreground">
+					{text.slice(1)}
+				</span>
 			</>
 		);
 	}
@@ -149,12 +166,19 @@ export default function TerminalTyping({
 				className="p-4 font-mono text-xs leading-relaxed sm:text-sm"
 				style={{ minHeight: `${lines.length * 35}px` }}
 			>
+				<div className="sr-only">
+					{parsedLines.map((parsed, i) => (
+						// biome-ignore lint/suspicious/noArrayIndexKey: fixed, ordered lines that are never reordered or filtered.
+						<p key={i}>{parsed.display}</p>
+					))}
+				</div>
 				{displayedLines.map((line, i) => (
 					// biome-ignore lint/suspicious/noArrayIndexKey: lines are a fixed, ordered reveal of `fullText` — never reordered or filtered, so position is a stable identity.
 					<div key={i} className="min-h-[1.75em]">
 						<Line text={line} links={parsedLines[i]?.links ?? []} />
 						{i === displayedLines.length - 1 && (
 							<span
+								aria-hidden="true"
 								className={`text-theme-heading-foreground ${done ? "animate-blink" : ""}`}
 							>
 								{done ? "|" : <span className="animate-blink">|</span>}

@@ -81,28 +81,38 @@ const FileContent = ({ children }: { children: React.ReactNode }) => {
 				m
 			</span>
 
-			{formattedLines.map((line, i) => {
-				const match = line.text.match(/^(\s*\/?\*+\/?\s?)(.*)$/);
-				const prefix = match?.[1] ?? "";
-				const content = match?.[2] ?? line.text;
+			<div className="sr-only">
+				{paragraphs
+					.filter((paragraph) => paragraph)
+					.map((paragraph) => (
+						<p key={paragraph}>{paragraph}</p>
+					))}
+			</div>
 
-				return (
-					<div
-						key={line.lineNumber}
-						className="table-row [counter-increment:line]"
-					>
-						{/* data-line-num lets us measure this column's width */}
-						<span
-							data-line-num={i === 0 ? "" : undefined}
-							className="hidden md:table-cell text-right text-theme-foreground/40 pr-6 select-none before:content-[counter(line)] w-10 shrink-0"
-						/>
-						<span className="table-cell pl-4 md:pl-0 leading-6 md:leading-7 whitespace-pre">
-							<span className="hidden md:inline">{prefix}</span>
-							{content}
-						</span>
-					</div>
-				);
-			})}
+			<div aria-hidden="true">
+				{formattedLines.map((line, i) => {
+					const match = line.text.match(/^(\s*\/?\*+\/?\s?)(.*)$/);
+					const prefix = match?.[1] ?? "";
+					const content = match?.[2] ?? line.text;
+
+					return (
+						<div
+							key={line.lineNumber}
+							className="table-row [counter-increment:line]"
+						>
+							{/* data-line-num lets us measure this column's width */}
+							<span
+								data-line-num={i === 0 ? "" : undefined}
+								className="hidden md:table-cell text-right text-theme-foreground/40 pr-6 select-none before:content-[counter(line)] w-10 shrink-0"
+							/>
+							<span className="table-cell pl-4 md:pl-0 leading-6 md:leading-7 whitespace-pre">
+								<span className="hidden md:inline">{prefix}</span>
+								{content}
+							</span>
+						</div>
+					);
+				})}
+			</div>
 		</div>
 	);
 };
