@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fira_Code } from "next/font/google";
 import "./globals.css";
 import {
@@ -14,6 +14,10 @@ const fira_code = Fira_Code({
 	subsets: ["latin"],
 	weight: ["300", "400", "500", "700"],
 });
+
+export const viewport: Viewport = {
+	themeColor: "#020618",
+};
 
 export const metadata: Metadata = {
 	metadataBase: new URL(siteUrl),

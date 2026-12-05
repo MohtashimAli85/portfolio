@@ -4,6 +4,7 @@ import {
 	CollapsibleContent,
 	CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { githubUrl, linkedinUrl } from "@/lib/seo";
 
 interface ContactItem {
 	label: string;
@@ -25,8 +26,8 @@ const contacts: ContactItem[] = [
 ];
 
 const socials: { label: string; href: string }[] = [
-	{ label: "GitHub", href: "https://github.com/mohtashimali85" },
-	{ label: "LinkedIn", href: "https://www.linkedin.com/in/mohtashim-ali85/" },
+	{ label: "GitHub", href: githubUrl },
+	{ label: "LinkedIn", href: linkedinUrl },
 ];
 
 export const Sidebar = () => {
