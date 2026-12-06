@@ -141,8 +141,8 @@ export const projectDetails: ProjectDetail[] = [
 		tagline:
 			"A cross-platform app that watches my home solar setup and uses AI to decide when to run on battery.",
 		summary:
-			"Solar Hub shows what the inverter and battery are doing right now, and uses AI to decide when the house should run on battery and when it should be in solar mode. It is built with Tauri 2, Rust and React 19, runs on macOS, Windows and Linux, and has an Android app that pairs with the desktop or works on its own. It runs against my own hardware.",
-		role: "Designer and developer",
+			"Solar Hub shows what the inverter and battery are doing right now, and uses AI to decide when the house should run on battery and when it should be in solar mode. It is built with Tauri 2, Rust and React 19, runs on macOS, Windows and Linux, and has an Android app that pairs with the desktop or works on its own. It runs against my own hardware. I built it with AI coding agents (Claude Code): I set the product, the design and the safety limits, and the agents wrote the code.",
+		role: "Owner: built with AI coding agents",
 		period: "Sep 2026 – Present",
 		status: "Active, dev builds for Windows, Linux and Android",
 		highlights: [
@@ -215,8 +215,8 @@ export const projectDetails: ProjectDetail[] = [
 		tagline:
 			"A local-first budgeting app for desktop and Android, with an encrypted database on your own device.",
 		summary:
-			"Personal Finance is an envelope budgeting app in the style of Actual Budget: give every dollar a job, roll leftovers forward and carry overspending into next month. There is no account, no cloud sync and no server. One shared TypeScript codebase runs as a Tauri app for macOS, Windows, Linux and Android, and as a Next.js web version.",
-		role: "Designer and developer",
+			"Personal Finance is an envelope budgeting app in the style of Actual Budget: give every dollar a job, roll leftovers forward and carry overspending into next month. There is no account, no cloud sync and no server. One shared TypeScript codebase runs as a Tauri app for macOS, Windows, Linux and Android, and as a Next.js web version. I hand-coded the early versions; since then I have built it with AI coding agents (Claude Code), owning the product decisions, design and releases.",
+		role: "Owner: hand-coded the early versions, now built with AI coding agents",
 		period: "Feb 2026 – Present",
 		status: "Released",
 		highlights: [

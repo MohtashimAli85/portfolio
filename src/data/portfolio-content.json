@@ -95,7 +95,7 @@
 						"slug": "desktop-and-ai",
 						"title": "Desktop and AI",
 						"order": 4,
-						"content": "Beyond the browser, I build desktop apps with Tauri 2 and its Rust backend, and with Electron.\n\nFor AI features, I integrate models through the Vercel AI SDK with Gemini, Groq, and Anthropic and OpenAI providers, and I run on-device models with node-llama-cpp.\n\nMy desktop apps are local-first, keeping data on the device in SQLite through Drizzle ORM.",
+						"content": "Beyond the browser, I ship local-first apps for desktop and Android with Tauri 2 and React. I build them with AI coding agents (Claude Code): I own the product, the design and the releases, and the agents write much of the code, including all of the Rust.\n\nThose apps use the Vercel AI SDK with Gemini, Groq, Anthropic and OpenAI models, run small on-device models through node-llama-cpp, and keep data in SQLite through Drizzle ORM.",
 						"links": []
 					}
 				]
@@ -111,7 +111,7 @@
 						"slug": "overview",
 						"title": "Overview",
 						"order": 1,
-						"content": "I am Mohtashim Ali, a Lead Frontend Engineer based in Pakistan with over four years of professional experience.\n\nI build fast, optimized, and architecturally sound web applications.\n\nWhat drives me is engineering clean, maintainable systems that solve complex performance challenges.\n\nOn the side, I build local-first apps for desktop and Android, including Personal Finance and Solar Hub.\n\nThrough them I am going deeper into Rust, encrypted SQLite and AI integrations, beyond the frontend.",
+						"content": "I am Mohtashim Ali, a Lead Frontend Engineer based in Pakistan with over four years of professional experience.\n\nI build fast, optimized, and architecturally sound web applications.\n\nWhat drives me is engineering clean, maintainable systems that solve complex performance challenges.\n\nOn the side, I ship local-first apps for desktop and Android, including Personal Finance and Solar Hub, building them with AI coding agents.",
 						"links": [],
 						"related": [
 							{
