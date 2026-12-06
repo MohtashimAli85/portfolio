@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { LinkPending } from "@/components/ui/link-pending";
 import { cn } from "@/lib/tailwind.util";
 import { COPY, FOCUS_RING } from "../constants";
 import type { ProjectDetail, ProjectKind } from "../types";
@@ -52,10 +53,11 @@ export const ProjectActions = ({
 				<Button variant="primary" className="min-h-9" asChild>
 					<Link
 						href={`/projects/${detail.slug}`}
-						className={cn("text-sm", FOCUS_RING)}
+						className={cn("relative text-sm", FOCUS_RING)}
 					>
 						{COPY.details}
 						<span className="sr-only"> of {detail.title}</span>
+						<LinkPending className="-right-1 -top-1" />
 					</Link>
 				</Button>
 			)}

@@ -45,12 +45,13 @@ export function splitFeatured(projects: Project[], details: ProjectDetail[]) {
 	return { featured, archive };
 }
 
-export function filterBySkills(projects: Project[], skills?: string) {
-	if (!skills) return projects;
-	return projects.filter((item) =>
-		item.language?.some((language) =>
-			skills.includes(normalizeLanguage(language)),
-		),
+export function matchesSkills(
+	languages: string[] | undefined,
+	skills?: string,
+) {
+	if (!skills) return true;
+	return Boolean(
+		languages?.some((language) => skills.includes(normalizeLanguage(language))),
 	);
 }
 

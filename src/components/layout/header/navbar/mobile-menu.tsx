@@ -1,40 +1,23 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
-import MenuIcon from "@/app/icons/social/MenuIcon";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { prefersReducedMotion } from "@/lib/utils";
 import Item from "./nav-item";
 import navbarRoutes from "./routes";
 
 const MENU_ID = "mobile-menu";
-const REVEAL_DELAY = 600;
 
 const MobileMenu = () => {
 	const [open, setOpen] = useState(false);
-	const [showItems, setShowItems] = useState(false);
-	const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+	const pathname = usePathname();
+	const [prevPathname, setPrevPathname] = useState(pathname);
 	const buttonRef = useRef<HTMLButtonElement>(null);
 	const menuRef = useRef<HTMLUListElement>(null);
-	const reduceMotion = prefersReducedMotion();
 
-	const update = useCallback((nextOpen: boolean) => {
-		if (timeoutRef.current) clearTimeout(timeoutRef.current);
-		setOpen(nextOpen);
-		timeoutRef.current = setTimeout(
-			() => {
-				setShowItems(nextOpen);
-				timeoutRef.current = null;
-			},
-			prefersReducedMotion() ? 0 : REVEAL_DELAY,
-		);
-	}, []);
-
-	const handleToggle = () => update(!open);
-
-	const handleClose = () => {
-		update(false);
-		buttonRef.current?.focus();
-	};
+	if (pathname !== prevPathname) {
+		setPrevPathname(pathname);
+		setOpen(false);
+	}
 
 	useEffect(() => {
 		if (!open) return;
@@ -44,7 +27,7 @@ const MobileMenu = () => {
 		const handleKeyDown = (e: KeyboardEvent) => {
 			if (e.key === "Escape") {
 				e.preventDefault();
-				update(false);
+				setOpen(false);
 				buttonRef.current?.focus();
 				return;
 			}
@@ -54,7 +37,6 @@ const MobileMenu = () => {
 				menuRef.current?.querySelectorAll("a") ?? [],
 			);
 			if (buttonRef.current) focusables.unshift(buttonRef.current);
-			if (focusables.length === 0) return;
 			const first = focusables[0];
 			const last = focusables[focusables.length - 1];
 			const active = document.activeElement;
@@ -70,7 +52,7 @@ const MobileMenu = () => {
 
 		const desktop = window.matchMedia("(min-width: 1024px)");
 		const handleDesktop = (e: MediaQueryListEvent) => {
-			if (e.matches) update(false);
+			if (e.matches) setOpen(false);
 		};
 
 		document.addEventListener("keydown", handleKeyDown);
@@ -79,14 +61,10 @@ const MobileMenu = () => {
 			document.removeEventListener("keydown", handleKeyDown);
 			desktop.removeEventListener("change", handleDesktop);
 		};
-	}, [open, update]);
+	}, [open]);
 
-	useEffect(
-		() => () => {
-			if (timeoutRef.current) clearTimeout(timeoutRef.current);
-		},
-		[],
-	);
+	const bar =
+		"absolute left-0 h-0.5 w-full rounded-full bg-current transition-[translate,rotate,opacity] duration-200 ease-out";
 
 	return (
 		<>
@@ -97,39 +75,32 @@ const MobileMenu = () => {
 				aria-label={open ? "Close menu" : "Open menu"}
 				aria-expanded={open}
 				aria-controls={MENU_ID}
-				className="px-4.5 relative z-20 lg:hidden h-full aria-expanded:[&>svg]:text-primary-background"
-				onClick={handleToggle}
+				className="px-4.5 relative z-20 lg:hidden h-full text-theme-foreground aria-expanded:text-primary-background"
+				onClick={() => setOpen((v) => !v)}
 			>
-				<MenuIcon />
+				<span aria-hidden="true" className="relative block h-4 w-4.5">
+					<span
+						className={`${bar} top-0 ${open ? "translate-y-[7px] rotate-45" : ""}`}
+					/>
+					<span className={`${bar} top-[7px] ${open ? "opacity-0" : ""}`} />
+					<span
+						className={`${bar} top-3.5 ${open ? "-translate-y-[7px] -rotate-45" : ""}`}
+					/>
+				</span>
 			</Button>
-			<div
-				aria-hidden="true"
-				style={{
-					clipPath: `inset(0% 0% ${open ? "0%" : "100%"} 0%)`,
-				}}
-				className="left-4.25 top-4.25 h-[calc(100%-34px)] z-10 transition-[clip-path] duration-1200 ease-in-out-quart fixed bottom-0 w-[calc(100vw-34px)] mx-auto bg-primary-inverted rounded-lg will-change-[clip-path] lg:hidden"
-			></div>
 			<ul
 				id={MENU_ID}
 				ref={menuRef}
 				inert={!open}
-				className={`   top-18.5  fixed  h-[calc(100vh-141px)] inset-0 lg:hidden grid place-content-center gap-4 ${
-					showItems ? "opacity-100 z-20" : "opacity-0 -z-10 "
-				}        `}
+				className={`absolute inset-x-0 top-14 bottom-12.5 z-10 overflow-y-auto bg-theme-background duration-200 ease-out lg:hidden ${
+					open
+						? "visible translate-y-0 opacity-100 transition-[opacity,translate]"
+						: "invisible -translate-y-2 opacity-0 transition-[opacity,translate,visibility]"
+				}`}
 			>
-				{navbarRoutes.map((route, index) => (
-					<li key={route.href}>
-						<Item
-							route={route}
-							onClick={handleClose}
-							isMobile
-							delay={
-								open && !reduceMotion
-									? `${REVEAL_DELAY + index * 100}ms`
-									: "0ms"
-							}
-							open={open}
-						/>
+				{navbarRoutes.map((route) => (
+					<li key={route.href} className="border-b border-theme-stroke">
+						<Item route={route} onClick={() => setOpen(false)} isMobile />
 					</li>
 				))}
 			</ul>

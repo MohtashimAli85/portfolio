@@ -1,23 +1,14 @@
+import { Suspense } from "react";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import {
-	Collapsible,
-	CollapsibleContent,
-	CollapsibleSub,
-	CollapsibleSubContent,
-	CollapsibleSubTrigger,
-	CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import { Timeline, TimelineItem } from "@/components/ui/timeline";
 import { cn } from "@/lib/tailwind.util";
-import {
-	COPY,
-	formatEarlierProjectsLabel,
-	formatProjectName,
-	formatStageTitle,
-	STAGES,
-} from "../constants";
+import { COPY, formatProjectName, STAGES } from "../constants";
 import type { FeaturedProject, Project, ProjectStage } from "../types";
 import { getStackIcons } from "../utils";
+import {
+	JourneyFilter,
+	type JourneyStage,
+	JourneyTree,
+} from "./journey-filter";
 import { KindBadge, ProjectActions, StackChips } from "./project-actions";
 import { type IconKey, iconsMap } from "./sidebar";
 
@@ -162,38 +153,20 @@ type ProjectJourneyProps = {
 const ProjectJourney = ({ projects, grouped }: ProjectJourneyProps) => {
 	if (projects.length === 0) return null;
 
-	return (
-		<Collapsible className="mt-10 border border-theme-stroke overflow-hidden ">
-			<CollapsibleTrigger className="w-full">
-				{formatEarlierProjectsLabel(projects.length)}
-			</CollapsibleTrigger>
-			<CollapsibleContent className="p-6 pt-4 border-b border-theme-stroke">
-				<Timeline className="space-y-8">
-					{STAGES.map(({ stage, label }, index) => {
-						const stageProjects = grouped.get(stage) ?? [];
-						if (stageProjects.length === 0) return null;
+	const stages: JourneyStage[] = STAGES.map(({ stage, label }) => ({
+		stage,
+		label,
+		items: (grouped.get(stage) ?? []).map((project) => ({
+			name: project.name,
+			languages: project.language,
+			node: <ProjectJourneyItem project={project} />,
+		})),
+	}));
 
-						return (
-							<TimelineItem key={stage}>
-								<CollapsibleSub>
-									<CollapsibleSubTrigger className="">
-										{formatStageTitle(index + 1, label, stageProjects.length)}
-									</CollapsibleSubTrigger>
-									<CollapsibleSubContent>
-										{stageProjects.map((project) => (
-											<ProjectJourneyItem
-												key={project.name}
-												project={project}
-											/>
-										))}
-									</CollapsibleSubContent>
-								</CollapsibleSub>
-							</TimelineItem>
-						);
-					})}
-				</Timeline>
-			</CollapsibleContent>
-		</Collapsible>
+	return (
+		<Suspense fallback={<JourneyTree stages={stages} />}>
+			<JourneyFilter stages={stages} />
+		</Suspense>
 	);
 };
 

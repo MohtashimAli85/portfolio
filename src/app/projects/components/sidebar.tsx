@@ -5,12 +5,13 @@ import {
 	RiNextjsFill,
 	RiReactjsFill,
 } from "@remixicon/react";
+import { Suspense } from "react";
 import {
 	Collapsible,
 	CollapsibleContent,
 	CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import SidebarItem from "./sidebar-item";
+import SidebarItem, { SidebarItemFallback } from "./sidebar-item";
 import { TypeScriptIcon } from "./typescript-icon";
 
 export const iconsMap = {
@@ -42,9 +43,14 @@ export const Sidebar = () => {
 			<div className="relative shrink-0 border-r border-theme-stroke md:h-full md:w-80 md:overflow-y-auto">
 				<Collapsible defaultOpen>
 					<CollapsibleTrigger>projects</CollapsibleTrigger>
-					<CollapsibleContent className="space-y-1 p-3">
+					<CollapsibleContent className="flex flex-wrap gap-2 p-3 md:block md:space-y-1">
 						{skills.map((skill) => (
-							<SidebarItem key={skill.value} skill={skill} />
+							<Suspense
+								key={skill.value}
+								fallback={<SidebarItemFallback skill={skill} />}
+							>
+								<SidebarItem skill={skill} />
+							</Suspense>
 						))}
 					</CollapsibleContent>
 				</Collapsible>

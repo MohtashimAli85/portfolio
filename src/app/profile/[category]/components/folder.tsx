@@ -6,6 +6,7 @@ import {
 	CollapsibleSubContent,
 	CollapsibleSubTrigger,
 } from "@/components/ui/collapsible";
+import { LinkPending } from "@/components/ui/link-pending";
 import { useTab } from "@/components/ui/tabs";
 import useActivePath from "@/hooks/use-active-path";
 export interface FolderItem {
@@ -55,10 +56,11 @@ const EditorFile = ({ href, label }: { href: Route; label: string }) => {
 			onClick={handleClick}
 			href={href}
 			data-active={isActive}
-			className="flex pl-7 items-center gap-1 py-2.5 md:py-0.5 text-slate-400 hover:text-slate-300 transition-colors data-[active=true]:text-slate-300 hover:bg-theme-foreground/20"
+			className="relative flex pl-7 items-center gap-1 py-2.5 md:py-0.5 text-slate-400 hover:text-slate-300 transition-colors data-[active=true]:text-slate-300 hover:bg-theme-foreground/20"
 		>
 			<RiMarkdownFill className="size-4" />
 			<span>{label}</span>
+			<LinkPending className="right-3 top-1/2 -translate-y-1/2" />
 		</Link>
 	);
 };
