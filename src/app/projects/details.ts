@@ -59,7 +59,6 @@ export const projectDetails: ProjectDetail[] = [
 			{ value: "~200", label: "routes" },
 			{ value: "4", label: "locales" },
 			{ value: "~530", label: "automated tests" },
-			{ value: "3+", label: "years" },
 		],
 		sections: [
 			{
