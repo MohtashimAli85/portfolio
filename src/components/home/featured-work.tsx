@@ -94,6 +94,8 @@ export default function FeaturedWork({ className }: { className?: string }) {
 							<Link
 								href={caseStudyHref}
 								aria-label="PromptPrivacy case study"
+								data-umami-event="hero-device"
+								data-umami-event-project="promptprivacy"
 								className={cn(
 									"block overflow-hidden rounded-[1.4cqw] border border-theme-stroke bg-theme-backdrop",
 									DEVICE_SHADOW,
@@ -126,6 +128,8 @@ export default function FeaturedWork({ className }: { className?: string }) {
 							<Link
 								href={desktopHref}
 								aria-label="Personal Finance case study"
+								data-umami-event="hero-device"
+								data-umami-event-project="personal-finance"
 								className={cn(
 									"block overflow-hidden rounded-[1.2cqw] border border-theme-stroke bg-theme-backdrop",
 									DEVICE_SHADOW,
@@ -157,6 +161,8 @@ export default function FeaturedWork({ className }: { className?: string }) {
 							<Link
 								href={desktopHref}
 								tabIndex={-1}
+								data-umami-event="hero-device"
+								data-umami-event-project="personal-finance"
 								aria-hidden="true"
 								className={cn(
 									"block overflow-hidden rounded-[2cqw] border border-theme-stroke bg-theme-backdrop p-[0.6cqw]",
@@ -217,7 +223,11 @@ export default function FeaturedWork({ className }: { className?: string }) {
 			</p>
 			<div className="flex flex-wrap items-center gap-2">
 				<Button variant="primary" asChild>
-					<Link href={caseStudyHref} className={cn("text-sm", FOCUS_RING)}>
+					<Link
+						href={caseStudyHref}
+						data-umami-event="hero-case-study"
+						className={cn("text-sm", FOCUS_RING)}
+					>
 						view-case-study
 						<span aria-hidden="true">&nbsp;&rarr;</span>
 						<span className="sr-only"> of PromptPrivacy</span>

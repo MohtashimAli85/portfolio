@@ -18,6 +18,7 @@ interface CodeLinkProps {
 	target?: string;
 	rel?: string;
 	className?: string;
+	umamiEvent?: string;
 }
 
 const TAP_TARGET = "inline-block py-3 -my-3";
@@ -30,6 +31,7 @@ function CodeLink({
 	target,
 	rel,
 	className,
+	umamiEvent,
 }: CodeLinkProps) {
 	return (
 		<p className="font-medium text-salmon">
@@ -43,6 +45,7 @@ function CodeLink({
 					target={target}
 					rel={rel}
 					className={className}
+					data-umami-event={umamiEvent}
 				>
 					&quot;{value}&quot;
 				</a>
@@ -108,12 +111,14 @@ export default function Home() {
 							href="/resume.pdf"
 							className={TAP_TARGET}
 							download="Mohtashim-Ali-Lead-Frontend-Engineer-Resume.pdf"
+							umamiEvent="resume-download"
 						/>
 						<CodeLink
 							name="email"
 							value="mohtashima85@gmail.com"
 							href="mailto:mohtashima85@gmail.com"
 							className={TAP_TARGET}
+							umamiEvent="email-click"
 						/>
 						<p className="wrap-break-word text-theme-foreground">
 							{"//"} you can also check it on my GitHub page
@@ -125,6 +130,7 @@ export default function Home() {
 							target="_blank"
 							rel="noopener"
 							className="leading-normal"
+							umamiEvent="github-click"
 						/>
 					</div>
 				</div>

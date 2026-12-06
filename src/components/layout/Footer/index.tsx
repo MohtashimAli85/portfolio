@@ -10,6 +10,7 @@ const Footer = () => {
 					<a
 						target="_blank"
 						href="https://github.com/mohtashimali85"
+						data-umami-event="github-click"
 						aria-label="GitHub (opens in a new tab)"
 						className="md:hidden border-l border-theme-stroke w-[20px] grid place-content-center px-[20px] [&>svg]:w-[20px] h-full text-theme-foreground transition-colors hover:bg-primary-light "
 						rel="noopener noreferrer"
@@ -19,6 +20,7 @@ const Footer = () => {
 					<a
 						target="_blank"
 						href="https://www.linkedin.com/in/mohtashim-ali85/"
+						data-umami-event="linkedin-click"
 						aria-label="LinkedIn (opens in a new tab)"
 						className="border-l border-theme-stroke w-[20px] grid place-content-center px-[20px] [&>svg]:w-[20px] h-full text-theme-foreground transition-colors hover:bg-primary-light "
 						rel="noopener noreferrer"
@@ -31,6 +33,7 @@ const Footer = () => {
 				<a
 					target="_blank"
 					href="https://github.com/mohtashimali85"
+					data-umami-event="github-click"
 					className="px-[22px] text-theme-foreground transition-colors hover:bg-primary-light h-full flex items-center gap-1"
 					rel="noopener noreferrer"
 				>
