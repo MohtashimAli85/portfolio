@@ -214,8 +214,8 @@ export default function FeaturedWork({ className }: { className?: string }) {
 						className={cn(CHIP, "top-[23%] left-[1%]")}
 						style={{ animationDelay: "800ms" }}
 					>
-						{"//"} cut bundle size by{" "}
-						<strong className="font-bold text-primary-background">20%</strong>
+						{"//"} led bundle cuts of up to{" "}
+						<strong className="font-bold text-primary-background">32%</strong>
 					</span>
 				</div>
 			</div>

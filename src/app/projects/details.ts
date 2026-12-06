@@ -16,7 +16,7 @@ export const projectDetails: ProjectDetail[] = [
 			"Rebuilt the chat module: branching conversation tree, artifacts, file and image prompts, a code editor in chat and a prompt studio.",
 			"Built the Vector Vault and cognitive storage UI, from connectors and file management to retention policies.",
 			"Rebuilt the design system from Material UI to Tailwind CSS and shadcn/ui, cutting bundle size by 20%.",
-			"In 2026 we cut page bundles again with dynamic imports and code splitting: Agent Studio −32%, observability −12%, account −11%.",
+			"Led a second bundle cut in 2026 with dynamic imports and code splitting: Agent Studio −32%, observability −12%, account −11%.",
 			"Led the stack upgrades from Next 13 to 16, React 18 to 19, TanStack Query v5 and the TypeScript 7 native compiler.",
 			"Moved the codebase to a pnpm-workspaces monorepo with the user portal, admin portal and shared packages.",
 			"Fixed 523 TypeScript errors, removed ignoreBuildErrors and added a pre-push typecheck gate.",
@@ -56,7 +56,7 @@ export const projectDetails: ProjectDetail[] = [
 			docs: "https://docs.promptprivacy.com",
 		},
 		stats: [
-			{ value: "−20%", label: "bundle size" },
+			{ value: "up to −32%", label: "page bundle size" },
 			{ value: "~200", label: "routes" },
 			{ value: "4", label: "locales" },
 			{ value: "~530", label: "automated tests" },
