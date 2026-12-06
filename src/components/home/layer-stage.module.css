@@ -1,0 +1,193 @@
+.stage {
+	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--rx: 0deg;
+	--ry: 0deg;
+	--rz: 0deg;
+	--zs: 0px;
+	--shown: 0;
+	--vis: hidden;
+	--persp: 1400px;
+	--pox: 36%;
+	--poy: 44%;
+	--box-l: 3%;
+	--box-t: 7%;
+	--box-w: 66%;
+	--o-rx: 22deg;
+	--o-ry: -6deg;
+	--o-rz: 0.5deg;
+	--o-zs: min(100px, 28.5cqw);
+}
+
+@media (min-width: 768px) {
+	.stage {
+		--box-l: 3%;
+		--box-t: 4%;
+		--box-w: 62%;
+	}
+}
+
+@media (min-width: 768px) and (pointer: fine) {
+	.stage {
+		--o-rx: 25deg;
+		--o-ry: -17deg;
+		--o-rz: 0.8deg;
+		--o-zs: min(114px, 19.7cqw);
+		--persp: 243cqw;
+	}
+}
+
+.stage[data-open="true"] {
+	--rx: var(--o-rx);
+	--ry: var(--o-ry);
+	--rz: var(--o-rz);
+	--zs: var(--o-zs);
+	--shown: 1;
+	--vis: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stage[data-open="auto"] {
+		--rx: var(--o-rx);
+		--ry: var(--o-ry);
+		--rz: var(--o-rz);
+		--zs: var(--o-zs);
+		--shown: 1;
+		--vis: visible;
+	}
+}
+
+.persp {
+	position: absolute;
+	inset: 0;
+	perspective: var(--persp);
+	perspective-origin: var(--pox) var(--poy);
+}
+
+.tilt {
+	position: absolute;
+	left: var(--box-l);
+	top: var(--box-t);
+	width: var(--box-w);
+	font-size: clamp(10px, 2.15cqw, 12.5px);
+	transform-style: preserve-3d;
+	transform: rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+	transition: transform 0.7s var(--ease);
+}
+
+.par {
+	position: relative;
+	transform-style: preserve-3d;
+	transform: rotateX(calc(var(--py, 0) * 1deg))
+		rotateY(calc(var(--px, 0) * 1deg));
+	transition: transform 0.35s ease-out;
+}
+
+.layer {
+	position: absolute;
+	inset: 0;
+	transform: translateZ(calc(var(--zs) * var(--d) * -1));
+	transition: transform 0.7s var(--ease) calc(var(--i) * 60ms);
+}
+
+.front {
+	position: relative;
+	inset: auto;
+}
+
+.shell {
+	height: 100%;
+	opacity: var(--shown);
+	transition: opacity 0.5s ease calc(var(--i) * 60ms);
+}
+
+.front .shell {
+	opacity: 1;
+}
+
+.layer[data-iso="front"] .shell {
+	opacity: calc(var(--shown) * 0.05);
+}
+
+.layer[data-iso="behind"] .shell {
+	opacity: calc(var(--shown) * 0.15);
+}
+
+.layer[data-iso="self"] .shell {
+	opacity: 1;
+	border-radius: 0.9em;
+	background-color: var(--color-theme-backdrop);
+}
+
+.layer[data-iso="self"] {
+	transform: translateZ(calc(var(--zs) * var(--d) * -1 + 16px));
+}
+
+.tag {
+	opacity: var(--shown);
+	visibility: var(--vis);
+	transition:
+		opacity 0.5s ease calc(0.35s + var(--i) * 60ms),
+		visibility 0.5s linear;
+}
+
+.layer[data-iso="self"] .tag {
+	opacity: 1;
+}
+
+.layer[data-iso="behind"] .tag {
+	opacity: 0.5;
+}
+
+.layer[data-iso="front"] .tag {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.detail {
+	opacity: 0;
+	transition: opacity 0.35s ease 0.15s;
+}
+
+.layer[data-iso="self"] .detail {
+	opacity: 1;
+}
+
+.hatchTeal {
+	background: repeating-linear-gradient(
+		135deg,
+		color-mix(in srgb, var(--color-primitive-teal-400) 65%, transparent) 0 1px,
+		color-mix(in srgb, var(--color-primitive-teal-400) 14%, transparent) 1px 5px
+	);
+}
+
+.hatchOrange {
+	background: repeating-linear-gradient(
+		135deg,
+		color-mix(in srgb, var(--color-primary-background) 70%, transparent) 0 1px,
+		color-mix(in srgb, var(--color-primary-background) 16%, transparent) 1px 5px
+	);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.layer[data-iso="self"] {
+		transform: translateZ(calc(var(--zs) * var(--d) * -1));
+	}
+
+	.tilt,
+	.par,
+	.layer,
+	.shell,
+	.tag {
+		transition: none;
+	}
+}
+
+.stage[data-settled="true"] .layer,
+.stage[data-settled="true"] .shell,
+.stage[data-settled="true"] .tag {
+	transition-delay: 0s;
+}
+
+.stage[data-settled="true"] .layer {
+	transition-duration: 0.5s;
+}
