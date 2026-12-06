@@ -18,3 +18,6 @@ Delegate all coding work to subagents (Agent tool) with an explicit `model` and 
 
 - Only ever use `haiku` or `sonnet`. Never use `opus`, `fable`, or any other model for coding.
 - If unsure between two sizes, pick the larger one.
+# Git commits
+
+Never add a Co-Authored-By line or any Claude attribution to commits or PR descriptions.
