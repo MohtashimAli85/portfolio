@@ -108,9 +108,9 @@ export default function Home() {
 						<CodeLink
 							name="resume"
 							value="download.pdf"
-							href="/resume.pdf"
+							href="/Mohtashim-Ali-Resume.pdf"
 							className={TAP_TARGET}
-							download="Mohtashim-Ali-Lead-Frontend-Engineer-Resume.pdf"
+							download="Mohtashim-Ali-Resume.pdf"
 							umamiEvent="resume-download"
 						/>
 						<CodeLink
