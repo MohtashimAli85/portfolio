@@ -119,7 +119,7 @@ export default function FeaturedWork({ className }: { className?: string }) {
 									alt=""
 									width={web.width}
 									height={web.height}
-									sizes="(min-width: 1536px) 484px, (min-width: 1280px) 404px, (min-width: 768px) 484px, 80vw"
+									sizes="(min-width: 768px) 460px, 80vw"
 									preload
 									fetchPriority="high"
 									className="block h-auto w-full"
@@ -154,7 +154,7 @@ export default function FeaturedWork({ className }: { className?: string }) {
 									alt=""
 									width={desktop.width}
 									height={desktop.height}
-									sizes="(min-width: 1536px) 322px, (min-width: 1280px) 269px, (min-width: 768px) 322px, 54vw"
+									sizes="(min-width: 768px) 320px, 54vw"
 									className="block h-auto w-full"
 								/>
 							</Link>
@@ -178,30 +178,30 @@ export default function FeaturedWork({ className }: { className?: string }) {
 									alt=""
 									width={MOBILE_SHOT.width}
 									height={MOBILE_SHOT.height}
-									sizes="(min-width: 1536px) 132px, (min-width: 1280px) 110px, (min-width: 768px) 132px, 22vw"
+									sizes="(min-width: 768px) 136px, 24vw"
 									className="block h-auto w-full rounded-[1.4cqw]"
 								/>
 							</Link>
 						</Device>
 					</div>
 				</div>
-				<div
-					aria-hidden="true"
-					className="pointer-events-none absolute inset-0"
-				>
+				<div className="pointer-events-none absolute inset-0">
 					<span
+						aria-hidden="true"
 						className={cn(TAG, "top-[1%] right-[2%]")}
 						style={{ animationDelay: "560ms" }}
 					>
 						web · next.js
 					</span>
 					<span
+						aria-hidden="true"
 						className={cn(TAG, "right-[4%] bottom-[1%]")}
 						style={{ animationDelay: "620ms" }}
 					>
 						desktop · tauri
 					</span>
 					<span
+						aria-hidden="true"
 						className={cn(TAG, "bottom-[0%] left-[3%]")}
 						style={{ animationDelay: "680ms" }}
 					>
@@ -226,15 +226,16 @@ export default function FeaturedWork({ className }: { className?: string }) {
 					</span>
 				</div>
 			</div>
-			<p className="text-balance text-theme-heading-foreground text-xs sm:text-sm xl:text-xs 2xl:text-sm">
-				<span className="text-theme-foreground">
-					{"//"} currently leading the frontend of
-				</span>{" "}
-				<strong className="font-semibold text-theme-link-foreground">
-					PromptPrivacy
-				</strong>{" "}
-				<span className="text-theme-foreground">
-					&mdash; an enterprise AI &amp; data-governance platform
+			<p className="text-theme-heading-foreground text-xs sm:text-sm xl:text-xs 2xl:text-sm">
+				<span className="block text-theme-foreground">
+					{"//"} currently leading the frontend of{" "}
+					<strong className="font-semibold text-theme-link-foreground">
+						PromptPrivacy
+					</strong>
+					,
+				</span>
+				<span className="block text-theme-foreground">
+					{"//"} an enterprise AI &amp; data-governance platform
 				</span>
 			</p>
 			<div className="flex flex-wrap items-center gap-2">

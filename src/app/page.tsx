@@ -129,7 +129,7 @@ export default function Home() {
 					</div>
 				</div>
 				<div className="relative flex min-w-0 items-center justify-start xl:justify-center">
-					<FeaturedWork className="max-w-xl xl:max-w-120 2xl:max-w-xl" />
+					<FeaturedWork className="max-w-xl xl:max-w-none" />
 				</div>
 			</div>
 		</section>
