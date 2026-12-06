@@ -8,10 +8,20 @@ import { cn } from "@/lib/tailwind.util";
 
 const FEATURED_SLUG = "promptprivacy";
 const DESKTOP_SLUG = "personal-finance";
+const BROWSER_SHOT = {
+	src: "/projects/promptprivacy/hero-ctem.webp",
+	width: 920,
+	height: 575,
+};
+const DESKTOP_SHOT = {
+	src: "/projects/personal-finance/hero-desktop.webp",
+	width: 640,
+	height: 400,
+};
 const MOBILE_SHOT = {
-	src: "/projects/personal-finance/mobile-dashboard.webp",
-	width: 585,
-	height: 1266,
+	src: "/projects/personal-finance/hero-mobile.webp",
+	width: 280,
+	height: 606,
 };
 
 const CHIP =
@@ -111,11 +121,11 @@ export default function FeaturedWork({ className }: { className?: string }) {
 									<span className="w-[4.4cqw] shrink-0" aria-hidden="true" />
 								</div>
 								<Image
-									src={web.src}
+									src={BROWSER_SHOT.src}
 									alt=""
-									width={web.width}
-									height={web.height}
-									sizes="(min-width: 768px) 460px, 80vw"
+									width={BROWSER_SHOT.width}
+									height={BROWSER_SHOT.height}
+									unoptimized
 									preload
 									fetchPriority="high"
 									className="block h-auto w-full"
@@ -146,11 +156,12 @@ export default function FeaturedWork({ className }: { className?: string }) {
 									</span>
 								</div>
 								<Image
-									src={desktop.src}
+									src={DESKTOP_SHOT.src}
 									alt=""
-									width={desktop.width}
-									height={desktop.height}
-									sizes="(min-width: 768px) 320px, 54vw"
+									width={DESKTOP_SHOT.width}
+									height={DESKTOP_SHOT.height}
+									unoptimized
+									loading="eager"
 									className="block h-auto w-full"
 								/>
 							</Link>
@@ -174,7 +185,8 @@ export default function FeaturedWork({ className }: { className?: string }) {
 									alt=""
 									width={MOBILE_SHOT.width}
 									height={MOBILE_SHOT.height}
-									sizes="(min-width: 768px) 136px, 24vw"
+									unoptimized
+									loading="eager"
 									className="block h-auto w-full rounded-[1.4cqw]"
 								/>
 							</Link>
