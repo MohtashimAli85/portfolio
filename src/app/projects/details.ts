@@ -15,6 +15,8 @@ export const projectDetails: ProjectDetail[] = [
 		highlights: [
 			"Rebuilt the chat module: branching conversation tree, artifacts, file and image prompts, a code editor in chat and a prompt studio.",
 			"Built the Vector Vault and cognitive storage UI, from connectors and file management to retention policies.",
+			"Rebuilt the design system from Material UI to Tailwind CSS and shadcn/ui, cutting bundle size by 20%.",
+			"Led a second bundle cut in 2026 with dynamic imports and code splitting: Agent Studio −32%, observability −12%, account −11%.",
 			"Led the stack upgrades from Next 13 to 16, React 18 to 19, TanStack Query v5 and the TypeScript 7 native compiler.",
 			"Moved the codebase to a pnpm-workspaces monorepo with the user portal, admin portal and shared packages.",
 			"Fixed 523 TypeScript errors, removed ignoreBuildErrors and added a pre-push typecheck gate.",
@@ -54,12 +56,10 @@ export const projectDetails: ProjectDetail[] = [
 			docs: "https://docs.promptprivacy.com",
 		},
 		stats: [
-			{ value: "2,753", label: "contributions in 2026" },
+			{ value: "up to −32%", label: "page bundle size" },
 			{ value: "~200", label: "routes" },
-			{ value: "~1,500", label: "commits" },
 			{ value: "4", label: "locales" },
 			{ value: "~530", label: "automated tests" },
-			{ value: "3+", label: "years" },
 		],
 		sections: [
 			{
@@ -77,7 +77,7 @@ export const projectDetails: ProjectDetail[] = [
 			{
 				heading: "My role",
 				paragraphs: [
-					"I joined the portal team as a frontend engineer in August 2023 at Spark AI, became Team Lead in August 2024 and now own the frontend architecture decisions as Lead Frontend Engineer. With about 1,500 commits I am the second-largest contributor to the codebase.",
+					"I joined the portal team as a frontend engineer in August 2023 at Spark AI, became Team Lead in August 2024 and now own the frontend architecture decisions as Lead Frontend Engineer.",
 				],
 				bullets: [
 					"Early foundations: Stripe payments and card UI, auth session handling, theming and mobile responsiveness.",
@@ -141,8 +141,8 @@ export const projectDetails: ProjectDetail[] = [
 		tagline:
 			"A cross-platform app that watches my home solar setup and uses AI to decide when to run on battery.",
 		summary:
-			"Solar Hub shows what the inverter and battery are doing right now, and uses AI to decide when the house should run on battery and when it should be in solar mode. It is built with Tauri 2, Rust and React 19, runs on macOS, Windows and Linux, and has an Android app that pairs with the desktop or works on its own. It runs against my own hardware.",
-		role: "Designer and developer",
+			"Solar Hub shows what the inverter and battery are doing right now, and uses AI to decide when the house should run on battery and when it should be in solar mode. It is built with Tauri 2, Rust and React 19, runs on macOS, Windows and Linux, and has an Android app that pairs with the desktop or works on its own. It runs against my own hardware. I built it with AI coding agents (Claude Code): I set the product, the design and the safety limits, and the agents wrote the code.",
+		role: "Owner: built with AI coding agents",
 		period: "Sep 2026 – Present",
 		status: "Active, dev builds for Windows, Linux and Android",
 		highlights: [
@@ -215,8 +215,8 @@ export const projectDetails: ProjectDetail[] = [
 		tagline:
 			"A local-first budgeting app for desktop and Android, with an encrypted database on your own device.",
 		summary:
-			"Personal Finance is an envelope budgeting app in the style of Actual Budget: give every dollar a job, roll leftovers forward and carry overspending into next month. There is no account, no cloud sync and no server. One shared TypeScript codebase runs as a Tauri app for macOS, Windows, Linux and Android, and as a Next.js web version.",
-		role: "Designer and developer",
+			"Personal Finance is an envelope budgeting app in the style of Actual Budget: give every dollar a job, roll leftovers forward and carry overspending into next month. There is no account, no cloud sync and no server. One shared TypeScript codebase runs as a Tauri app for macOS, Windows, Linux and Android, and as a Next.js web version. I hand-coded the early versions; since then I have built it with AI coding agents (Claude Code), owning the product decisions, design and releases.",
+		role: "Owner: hand-coded the early versions, now built with AI coding agents",
 		period: "Feb 2026 – Present",
 		status: "Released",
 		highlights: [
@@ -251,7 +251,6 @@ export const projectDetails: ProjectDetail[] = [
 		stats: [
 			{ value: "4", label: "platforms" },
 			{ value: "11", label: "releases" },
-			{ value: "280+", label: "commits" },
 			{ value: "Encrypted", label: "SQLite storage" },
 		],
 		sections: [
