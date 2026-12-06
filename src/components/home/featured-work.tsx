@@ -25,31 +25,25 @@ const MOBILE_SHOT = {
 };
 
 const CHIP =
-	"absolute whitespace-nowrap rounded-md border border-theme-stroke bg-theme-background/95 px-[1.6cqw] py-[0.7cqw] text-[length:clamp(10px,2.4cqw,13px)] text-theme-foreground motion-safe:animate-overlay-fade";
+	"absolute whitespace-nowrap rounded-md border border-theme-stroke bg-theme-background/95 px-[1.6cqw] py-[0.7cqw] text-[length:clamp(10px,2.4cqw,13px)] text-theme-foreground";
 const TAG =
-	"absolute whitespace-nowrap text-[length:clamp(10px,2.2cqw,12px)] text-theme-foreground motion-safe:animate-overlay-fade";
+	"absolute whitespace-nowrap text-[length:clamp(10px,2.2cqw,12px)] text-theme-foreground";
 const DEVICE_SHADOW =
 	"shadow-[0_2.4cqw_5cqw_-1.2cqw_rgb(2_6_24/0.85)] motion-safe:transition-[box-shadow,translate] motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:shadow-[0_3.4cqw_6.5cqw_-1cqw_rgb(2_6_24/0.95)] motion-safe:group-has-[:focus-visible]:-translate-y-1 motion-safe:group-has-[:focus-visible]:shadow-[0_3.4cqw_6.5cqw_-1cqw_rgb(2_6_24/0.95)]";
 
 interface DeviceProps {
 	className: string;
 	depth: string;
-	delay: number;
 	children: ReactNode;
 }
 
-function Device({ className, depth, delay, children }: DeviceProps) {
+function Device({ className, depth, children }: DeviceProps) {
 	return (
 		<div
 			className={cn("group absolute", className)}
 			style={{ transform: `translateZ(${depth})` }}
 		>
-			<div
-				className="motion-safe:animate-device-rise"
-				style={{ animationDelay: `${delay}ms` }}
-			>
-				{children}
-			</div>
+			{children}
 		</div>
 	);
 }
@@ -96,11 +90,7 @@ export default function FeaturedWork({ className }: { className?: string }) {
 				/>
 				<div className="absolute inset-x-[4%] inset-y-[3%] [perspective:170cqw]">
 					<div className="absolute inset-0 [transform-style:preserve-3d] [transform:rotateX(4deg)_rotateY(-8deg)_rotateZ(1deg)] md:[transform:rotateX(8deg)_rotateY(-16deg)_rotateZ(2deg)]">
-						<Device
-							className="top-[6%] right-[1%] w-[84%]"
-							depth="0cqw"
-							delay={0}
-						>
+						<Device className="top-[6%] right-[1%] w-[84%]" depth="0cqw">
 							<Link
 								href={caseStudyHref}
 								aria-label="PromptPrivacy case study"
@@ -132,11 +122,7 @@ export default function FeaturedWork({ className }: { className?: string }) {
 								/>
 							</Link>
 						</Device>
-						<Device
-							className="top-[40%] right-[0%] w-[56%]"
-							depth="7cqw"
-							delay={120}
-						>
+						<Device className="top-[40%] right-[0%] w-[56%]" depth="7cqw">
 							<Link
 								href={desktopHref}
 								aria-label="Personal Finance case study"
@@ -162,15 +148,12 @@ export default function FeaturedWork({ className }: { className?: string }) {
 									height={DESKTOP_SHOT.height}
 									unoptimized
 									loading="eager"
+									fetchPriority="low"
 									className="block h-auto w-full"
 								/>
 							</Link>
 						</Device>
-						<Device
-							className="bottom-[2%] left-[3%] w-[23%]"
-							depth="14cqw"
-							delay={240}
-						>
+						<Device className="bottom-[2%] left-[3%] w-[23%]" depth="14cqw">
 							<Link
 								href={desktopHref}
 								tabIndex={-1}
@@ -187,6 +170,7 @@ export default function FeaturedWork({ className }: { className?: string }) {
 									height={MOBILE_SHOT.height}
 									unoptimized
 									loading="eager"
+									fetchPriority="low"
 									className="block h-auto w-full rounded-[1.4cqw]"
 								/>
 							</Link>
@@ -197,35 +181,23 @@ export default function FeaturedWork({ className }: { className?: string }) {
 					<span
 						aria-hidden="true"
 						className={cn(TAG, "top-[1%] right-[2%] hidden min-[480px]:block")}
-						style={{ animationDelay: "560ms" }}
 					>
 						web · next.js
 					</span>
 					<span
 						aria-hidden="true"
 						className={cn(TAG, "right-[4%] bottom-[1%]")}
-						style={{ animationDelay: "620ms" }}
 					>
 						desktop · tauri
 					</span>
-					<span
-						aria-hidden="true"
-						className={cn(TAG, "bottom-[0%] left-[3%]")}
-						style={{ animationDelay: "680ms" }}
-					>
+					<span aria-hidden="true" className={cn(TAG, "bottom-[0%] left-[3%]")}>
 						android · tauri
 					</span>
-					<span
-						className={cn(CHIP, "top-[0%] left-[1%]")}
-						style={{ animationDelay: "740ms" }}
-					>
+					<span className={cn(CHIP, "top-[0%] left-[1%]")}>
 						{"//"} cut a client&apos;s hosting bill by{" "}
 						<strong className="font-bold text-primary-background">90%</strong>
 					</span>
-					<span
-						className={cn(CHIP, "top-[23%] left-[1%]")}
-						style={{ animationDelay: "800ms" }}
-					>
+					<span className={cn(CHIP, "top-[23%] left-[1%]")}>
 						{"//"} led bundle cuts of up to{" "}
 						<strong className="font-bold text-primary-background">32%</strong>
 					</span>
