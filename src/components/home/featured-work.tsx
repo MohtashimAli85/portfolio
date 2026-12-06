@@ -8,7 +8,6 @@ import { cn } from "@/lib/tailwind.util";
 
 const FEATURED_SLUG = "promptprivacy";
 const DESKTOP_SLUG = "personal-finance";
-const CONTRIBUTIONS_LABEL = "contributions in 2026";
 const MOBILE_SHOT = {
 	src: "/projects/personal-finance/mobile-dashboard.webp",
 	width: 585,
@@ -65,10 +64,7 @@ export default function FeaturedWork({ className }: { className?: string }) {
 		({ slug }) => slug === DESKTOP_SLUG,
 	);
 	const desktop = desktopDetail?.images?.[0];
-	const contributions = detail?.stats?.find(
-		({ label }) => label === CONTRIBUTIONS_LABEL,
-	);
-	if (!detail || !web || !desktopDetail || !desktop || !contributions) {
+	if (!detail || !web || !desktopDetail || !desktop) {
 		return null;
 	}
 
@@ -188,7 +184,7 @@ export default function FeaturedWork({ className }: { className?: string }) {
 				<div className="pointer-events-none absolute inset-0">
 					<span
 						aria-hidden="true"
-						className={cn(TAG, "top-[1%] right-[2%]")}
+						className={cn(TAG, "top-[1%] right-[2%] hidden min-[480px]:block")}
 						style={{ animationDelay: "560ms" }}
 					>
 						web · next.js
@@ -211,18 +207,15 @@ export default function FeaturedWork({ className }: { className?: string }) {
 						className={cn(CHIP, "top-[0%] left-[1%]")}
 						style={{ animationDelay: "740ms" }}
 					>
-						{"//"}{" "}
-						<strong className="font-bold text-primary-background">
-							{contributions.value}
-						</strong>{" "}
-						{contributions.label}
+						{"//"} cut a client&apos;s hosting bill by{" "}
+						<strong className="font-bold text-primary-background">90%</strong>
 					</span>
 					<span
 						className={cn(CHIP, "top-[23%] left-[1%]")}
 						style={{ animationDelay: "800ms" }}
 					>
-						{"//"} leads a team of{" "}
-						<strong className="font-bold text-primary-background">8</strong>
+						{"//"} cut bundle size by{" "}
+						<strong className="font-bold text-primary-background">20%</strong>
 					</span>
 				</div>
 			</div>

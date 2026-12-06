@@ -15,6 +15,7 @@ export const projectDetails: ProjectDetail[] = [
 		highlights: [
 			"Rebuilt the chat module: branching conversation tree, artifacts, file and image prompts, a code editor in chat and a prompt studio.",
 			"Built the Vector Vault and cognitive storage UI, from connectors and file management to retention policies.",
+			"Rebuilt the design system from Material UI to Tailwind CSS and shadcn/ui, cutting bundle size by 20%.",
 			"Led the stack upgrades from Next 13 to 16, React 18 to 19, TanStack Query v5 and the TypeScript 7 native compiler.",
 			"Moved the codebase to a pnpm-workspaces monorepo with the user portal, admin portal and shared packages.",
 			"Fixed 523 TypeScript errors, removed ignoreBuildErrors and added a pre-push typecheck gate.",
@@ -54,9 +55,8 @@ export const projectDetails: ProjectDetail[] = [
 			docs: "https://docs.promptprivacy.com",
 		},
 		stats: [
-			{ value: "2,753", label: "contributions in 2026" },
+			{ value: "−20%", label: "bundle size" },
 			{ value: "~200", label: "routes" },
-			{ value: "~1,500", label: "commits" },
 			{ value: "4", label: "locales" },
 			{ value: "~530", label: "automated tests" },
 			{ value: "3+", label: "years" },
@@ -77,7 +77,7 @@ export const projectDetails: ProjectDetail[] = [
 			{
 				heading: "My role",
 				paragraphs: [
-					"I joined the portal team as a frontend engineer in August 2023 at Spark AI, became Team Lead in August 2024 and now own the frontend architecture decisions as Lead Frontend Engineer. With about 1,500 commits I am the second-largest contributor to the codebase.",
+					"I joined the portal team as a frontend engineer in August 2023 at Spark AI, became Team Lead in August 2024 and now own the frontend architecture decisions as Lead Frontend Engineer.",
 				],
 				bullets: [
 					"Early foundations: Stripe payments and card UI, auth session handling, theming and mobile responsiveness.",
@@ -251,7 +251,6 @@ export const projectDetails: ProjectDetail[] = [
 		stats: [
 			{ value: "4", label: "platforms" },
 			{ value: "11", label: "releases" },
-			{ value: "280+", label: "commits" },
 			{ value: "Encrypted", label: "SQLite storage" },
 		],
 		sections: [
