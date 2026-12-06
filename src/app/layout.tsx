@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fira_Code } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import {
 	siteDescription,
@@ -65,6 +66,12 @@ export default function RootLayout({
 		<html lang="en">
 			<body className={`${fira_code.className}`}>
 				<Layout>{children}</Layout>
+				<Script
+					src="https://cloud.umami.is/script.js"
+					data-website-id="bdb27575-2a62-48a5-8e06-47545a5af55a"
+					data-domains="mohtashim-ali.netlify.app,mohtashimali.is-a.dev"
+					strategy="afterInteractive"
+				/>
 			</body>
 		</html>
 	);

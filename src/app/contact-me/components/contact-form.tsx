@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CodeSnippet } from "@/components/ui/code-snippet";
 import { Input } from "@/components/ui/input";
@@ -39,6 +39,12 @@ export const ContactForm = () => {
 		sendContactMessage,
 		initialState,
 	);
+	useEffect(() => {
+		if (state.status === "success") {
+			window.umami?.track("contact-submit");
+		}
+	}, [state]);
+
 	const [name, setName] = useState("");
 	const [email, setEmail] = useState("");
 	const [message, setMessage] = useState("");

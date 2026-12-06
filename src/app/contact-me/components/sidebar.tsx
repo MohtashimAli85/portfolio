@@ -25,9 +25,9 @@ const contacts: ContactItem[] = [
 	},
 ];
 
-const socials: { label: string; href: string }[] = [
-	{ label: "GitHub", href: githubUrl },
-	{ label: "LinkedIn", href: linkedinUrl },
+const socials: { label: string; href: string; event: string }[] = [
+	{ label: "GitHub", href: githubUrl, event: "github-click" },
+	{ label: "LinkedIn", href: linkedinUrl, event: "linkedin-click" },
 ];
 
 export const Sidebar = () => {
@@ -57,6 +57,7 @@ export const Sidebar = () => {
 							<a
 								key={social.href}
 								href={social.href}
+								data-umami-event={social.event}
 								target="_blank"
 								rel="noopener noreferrer"
 								className="flex items-center gap-2.5 p-3 text-theme-foreground transition-colors hover:text-theme-heading-foreground"

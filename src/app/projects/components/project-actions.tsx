@@ -68,6 +68,9 @@ export const ProjectActions = ({
 				>
 					<a
 						href={action.href}
+						data-umami-event="project-link"
+						data-umami-event-project={detail.slug}
+						data-umami-event-type={action.key}
 						target="_blank"
 						rel="noreferrer"
 						className={cn("text-sm", FOCUS_RING)}
