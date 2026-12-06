@@ -2,7 +2,6 @@
 
 import { useActionState, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { CodeSnippet } from "@/components/ui/code-snippet";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,27 +11,10 @@ import {
 	type ContactFormState,
 	sendContactMessage,
 } from "../actions";
+import { CodePanel } from "./code-panel";
 
 const initialState: ContactFormState = { status: "idle", message: "" };
 const STATUS_ID = "contact-form-status";
-
-const buildSnippet = (name: string, email: string, message: string) => {
-	const quote = (value: string) => JSON.stringify(value || "...");
-
-	return [
-		"const button = document.querySelector('#sendBtn');",
-		"",
-		"const message = {",
-		`  name: ${quote(name)},`,
-		`  email: ${quote(email)},`,
-		`  message: ${quote(message)},`,
-		"}",
-		"",
-		"button.addEventListener('click', () => {",
-		"  form.send(message);",
-		"})",
-	].join("\n");
-};
 
 export const ContactForm = () => {
 	const [state, formAction, pending] = useActionState(
@@ -58,7 +40,7 @@ export const ContactForm = () => {
 	};
 
 	return (
-		<div className="flex flex-col gap-10 xl:flex-row xl:gap-16">
+		<div className="flex flex-col gap-10 xl:flex-row xl:items-start xl:gap-16">
 			<form action={formAction} className="w-full max-w-lg space-y-6">
 				<div className="space-y-2">
 					<Label htmlFor="name">_name:</Label>
@@ -70,7 +52,7 @@ export const ContactForm = () => {
 						{...fieldA11y("name")}
 						value={name}
 						onChange={(e) => setName(e.target.value)}
-						placeholder="Jonathan Davis"
+						placeholder="Jane Doe"
 					/>
 				</div>
 				<div className="space-y-2">
@@ -84,11 +66,11 @@ export const ContactForm = () => {
 						{...fieldA11y("email")}
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
-						placeholder="jonathan-davis@gmail.com"
+						placeholder="jane@company.com"
 					/>
 				</div>
 				<div className="space-y-2">
-					<Label htmlFor="message">_message</Label>
+					<Label htmlFor="message">_message:</Label>
 					<Textarea
 						id="message"
 						name="message"
@@ -97,33 +79,31 @@ export const ContactForm = () => {
 						{...fieldA11y("message")}
 						value={message}
 						onChange={(e) => setMessage(e.target.value)}
-						placeholder="Hey! Just checked your website and it looks awesome!"
+						placeholder="Hi Mohtashim, we're hiring a frontend lead and would love to chat…"
 					/>
 				</div>
 
-				<p
-					id={STATUS_ID}
-					role="status"
-					aria-live="polite"
-					className={cn(
-						"min-h-5 text-sm",
-						state.status === "success"
-							? "text-semantic-success-background"
-							: "text-semantic-error-background",
-					)}
-				>
-					{state.message}
-				</p>
-
-				<Button type="submit" disabled={pending} aria-busy={pending}>
-					{pending ? "sending..." : "submit-message"}
-				</Button>
+				<div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+					<Button type="submit" disabled={pending} aria-busy={pending}>
+						{pending ? "sending..." : "submit-message"}
+					</Button>
+					<p
+						id={STATUS_ID}
+						role="status"
+						aria-live="polite"
+						className={cn(
+							"text-sm",
+							state.status === "success"
+								? "text-semantic-success-background"
+								: "text-semantic-error-background",
+						)}
+					>
+						{state.message}
+					</p>
+				</div>
 			</form>
 
-			<CodeSnippet
-				code={buildSnippet(name, email, message)}
-				className="hidden w-full max-w-xl xl:block"
-			/>
+			<CodePanel name={name} email={email} message={message} />
 		</div>
 	);
 };

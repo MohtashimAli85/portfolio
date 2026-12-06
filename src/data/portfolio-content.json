@@ -135,7 +135,7 @@
 						"slug": "life",
 						"title": "Life",
 						"order": 1,
-						"content": "Outside of software architecture, I focus on performance-driven hardware and technology optimization.\n\nI play deep high-graphics PC and mobile titles like Wuthering Waves, Punishing: Gray Raven, and Arknights: Endfield.\n\nI benchmarked and assembled a custom AMD Ryzen rig optimized for a 1440p high-refresh-rate monitor.\n\nI also engineered and optimized a 4kW home solar inverter setup with modern lithium battery storage.\n\nCurrently, I am researching EV commuter options from Yadea and Metro. I value family and enjoy planning travel and activities with my wife.",
+						"content": "Outside work, I like understanding how things run, from the PC I built to the solar setup at home. More in hobbies-info.\n\nMost of my free time goes to family, and to planning trips with my wife.",
 						"links": []
 					}
 				]
@@ -173,7 +173,7 @@
 						"slug": "overview",
 						"title": "Overview",
 						"order": 1,
-						"content": "My engineering philosophy extends into my personal life.\n\nI use my free time to recharge my mental focus by analyzing and optimizing complex real-world hardware systems.\n\nStepping away from the screen allows me to return to application architecture with fresh analytical perspectives.",
+						"content": "Away from the screen I like taking things apart to see how they work, mostly PC hardware and the solar setup at home.\n\nIt's a good way to reset before getting back to code.",
 						"links": []
 					}
 				]
@@ -187,7 +187,7 @@
 						"slug": "gaming",
 						"title": "Gaming",
 						"order": 1,
-						"content": "I play mechanically deep, high-fidelity titles including Wuthering Waves, Punishing: Gray Raven, and Arknights: Endfield.\n\nI enjoy analyzing combat mechanics, structural optimization, and tweaking engine settings to maximize stable frame rates on my hardware.",
+						"content": "I play Wuthering Waves, Punishing: Gray Raven and Arknights: Endfield.\n\nI'm the kind of player who opens the graphics settings first and tunes them until the frame rate holds steady.",
 						"links": []
 					},
 					{
@@ -195,7 +195,7 @@
 						"slug": "hardware-and-solar",
 						"title": "Hardware and Solar",
 						"order": 2,
-						"content": "I build and optimize physical infrastructure.\n\nThis includes an automated 4kW home solar power installation paired with lithium battery management, and a custom AMD desktop build matched to a QHD 1440p monitor setup.\n\nI also wrote Solar Hub, my own cross-platform app built with Tauri and React, with an Android companion. It monitors the inverter and reads the battery's BMS over Bluetooth, and it uses AI to decide when the house runs on battery and when it runs on solar.",
+						"content": "I built my own AMD desktop, paired with a 1440p high-refresh monitor.\n\nAt home I run a 4 kW solar setup with a lithium battery.\n\nTo keep an eye on it, I built Solar Hub with AI coding agents: a Tauri and React app with an Android companion. It monitors the inverter, reads the battery's BMS over Bluetooth, and uses AI to decide when the house runs on battery and when it runs on solar.",
 						"links": [],
 						"related": [
 							{
@@ -209,7 +209,7 @@
 						"slug": "research-rabbit-holes",
 						"title": "Research Rabbit Holes",
 						"order": 3,
-						"content": "I take a data-driven approach to consumer technology.\n\nI spend weeks analyzing benchmarks, specification sheets, and regional pricing before making any asset decisions.\n\nMy current focus is evaluating local EV bikes, comparing peak motor power and battery degradation cycles.",
+						"content": "Before I buy anything, I read far too many benchmarks and spec sheets.\n\nRight now it's electric bikes: motor power, range, and how well the batteries hold up over time.",
 						"links": []
 					}
 				]
