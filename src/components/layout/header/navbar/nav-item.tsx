@@ -50,9 +50,10 @@ const NavItem: FC<Props> = ({
 				}
 			/>
 			{!isMobile && (
-				<hr
+				<span
+					aria-hidden="true"
 					data-show={isActive}
-					className="hidden data-[show='true']:block w-full bottom-0 absolute text-primary-background bg-primary-background h-1"
+					className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-1 bg-primary-background data-[show='true']:block"
 				/>
 			)}
 		</Link>
