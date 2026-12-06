@@ -63,7 +63,7 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en">
+		<html lang="en" suppressHydrationWarning>
 			<body className={`${fira_code.className}`}>
 				<Layout>{children}</Layout>
 				<Script
