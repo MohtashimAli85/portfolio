@@ -1,6 +1,7 @@
 import type { RemixiconComponentType } from "@remixicon/react";
 import type { Route } from "next";
 import Link from "next/link";
+import { LinkPending } from "@/components/ui/link-pending";
 import { useTab } from "@/components/ui/tabs";
 import useActivePath from "@/hooks/use-active-path";
 import { getRouteSegments } from "@/lib/utils";
@@ -22,7 +23,7 @@ export const SidebarItem = ({
 	return (
 		<li className="flex" key={href}>
 			<Link
-				className="size-10 grid place-content-center"
+				className="relative size-10 grid place-content-center"
 				key={href}
 				href={href}
 				title={name}
@@ -42,6 +43,7 @@ export const SidebarItem = ({
 						"transition-[color] size-5 data-[active=true]:text-theme-foreground text-slate-500 hover:text-theme-foreground"
 					}
 				/>
+				<LinkPending className="right-1 top-1" />
 			</Link>
 		</li>
 	);

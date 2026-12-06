@@ -1,5 +1,7 @@
 "use client";
+import { RiArrowRightSFill } from "@remixicon/react";
 import type { Route } from "next";
+import { usePathname } from "next/navigation";
 import Folder, {
 	type FolderItem,
 } from "@/app/profile/[category]/components/folder";
@@ -20,6 +22,8 @@ interface Props {
 
 export const Sidebar = ({ category: currentCategory }: Props) => {
 	const folders = profileData[currentCategory];
+	const pathname = usePathname();
+	const currentSlug = pathname.split("/")[3];
 
 	return (
 		<>
@@ -48,7 +52,17 @@ export const Sidebar = ({ category: currentCategory }: Props) => {
 			</div>
 			<div className="md:hidden">
 				<h1 className="px-6 py-4 md:sr-only">_about-me</h1>
-				<div>
+				<details
+					key={pathname}
+					className="group/mobile-tree border-y border-theme-stroke"
+				>
+					<summary className="flex cursor-pointer select-none list-none items-center gap-3 border-b border-theme-stroke bg-slate-700 px-6 py-3 text-slate-50 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-background [&::-webkit-details-marker]:hidden group-open/mobile-tree:font-retina">
+						<RiArrowRightSFill className="size-4 group-open/mobile-tree:rotate-90" />
+						<span>
+							{currentCategory}-info
+							{currentSlug ? ` / ${currentSlug}` : ""}
+						</span>
+					</summary>
 					{profileDataList.map(([category, folders]) => {
 						return (
 							<Collapsible
@@ -77,7 +91,7 @@ export const Sidebar = ({ category: currentCategory }: Props) => {
 							</Collapsible>
 						);
 					})}
-				</div>
+				</details>
 			</div>
 		</>
 	);

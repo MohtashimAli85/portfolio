@@ -7,12 +7,7 @@ import { Sidebar } from "./components/sidebar";
 import { COPY } from "./constants";
 import { projectDetails } from "./details";
 import type { Project } from "./types";
-import {
-	filterBySkills,
-	getCardSpan,
-	groupByStage,
-	splitFeatured,
-} from "./utils";
+import { getCardSpan, groupByStage, splitFeatured } from "./utils";
 
 export const metadata: Metadata = pageMetadata({
 	title: "Projects",
@@ -21,21 +16,13 @@ export const metadata: Metadata = pageMetadata({
 	path: "/projects",
 });
 
-interface ProjectsProps {
-	searchParams: Promise<{
-		skills?: string;
-	}>;
-}
-
-const Projects = async ({ searchParams }: ProjectsProps) => {
-	const { skills } = await searchParams;
+const Projects = () => {
 	const items: Project[] = Array.isArray(repos)
 		? repos.map((repo, index) => ({ ...repo, id: index + 1 }))
 		: [];
 
 	const { featured, archive } = splitFeatured(items, projectDetails);
-	const filteredArchive = filterBySkills(archive, skills);
-	const groupedArchive = groupByStage(filteredArchive);
+	const groupedArchive = groupByStage(archive);
 
 	return (
 		<TabProvider>
@@ -56,7 +43,7 @@ const Projects = async ({ searchParams }: ProjectsProps) => {
 							))}
 						</div>
 					</div>
-					<ProjectJourney projects={filteredArchive} grouped={groupedArchive} />
+					<ProjectJourney projects={archive} grouped={groupedArchive} />
 				</div>
 			</div>
 		</TabProvider>
