@@ -107,7 +107,7 @@ export default function Home() {
 							value="download.pdf"
 							href="/resume.pdf"
 							className={TAP_TARGET}
-							download="Mohtashim-Ali-Frontend-Developer-Resume.pdf"
+							download="Mohtashim-Ali-Lead-Frontend-Engineer-Resume.pdf"
 						/>
 						<CodeLink
 							name="email"
