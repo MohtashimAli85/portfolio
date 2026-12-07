@@ -1,6 +1,7 @@
 import type { FC, ReactNode } from "react";
 import Footer from "./Footer";
 import Header from "./header";
+import ScrollAdvance from "./scroll-advance";
 
 interface Props {
 	children: ReactNode;
@@ -23,6 +24,7 @@ const Layout: FC<Props> = ({ children }) => {
 				{children}
 			</main>
 			<Footer />
+			<ScrollAdvance />
 		</div>
 	);
 };
