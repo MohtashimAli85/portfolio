@@ -359,6 +359,9 @@ h1 {
 }
 
 @keyframes link-pending-in {
+	from {
+		opacity: 0;
+	}
 	to {
 		opacity: 1;
 	}
@@ -367,24 +370,21 @@ h1 {
 @keyframes link-pending-pulse {
 	0%,
 	100% {
-		opacity: 1;
 		scale: 1;
 	}
 	50% {
-		opacity: 0.35;
 		scale: 0.7;
 	}
 }
 
 .link-pending {
-	opacity: 0;
 	animation:
-		link-pending-in 0s 120ms forwards,
+		link-pending-in 0s 120ms backwards,
 		link-pending-pulse 1s ease-in-out 120ms infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.link-pending {
-		animation: link-pending-in 0s 120ms forwards;
+		animation: link-pending-in 0s 120ms backwards;
 	}
 }

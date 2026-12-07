@@ -37,7 +37,7 @@ const Footer = () => {
 					className="px-[22px] text-theme-foreground transition-colors hover:bg-primary-light h-full flex items-center gap-1"
 					rel="noopener noreferrer"
 				>
-					@mohtashimali85 <Github />
+					@MohtashimAli85 <Github />
 				</a>
 			</div>
 		</footer>

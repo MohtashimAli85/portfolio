@@ -5,12 +5,13 @@ import { useEffect, useRef, useState } from "react";
 import navbarRoutes from "./header/navbar/routes";
 
 const EDGE = 2;
-const WHEEL_THRESHOLD = 400;
-const TOUCH_THRESHOLD = 120;
-const MOMENTUM_GAP = 200;
+const WHEEL_THRESHOLD = 600;
+const NEW_GESTURE_GAP = 300;
 const DRAIN_DELAY = 400;
 const DRAIN_DURATION = 300;
-const NAV_LOCK = 600;
+const SETTLE = 1500;
+const IDLE = 4000;
+const TOUCH_QUERY = "(hover: none), (pointer: coarse)";
 const OPEN_UI =
 	"dialog[open], [aria-controls='mobile-menu'][aria-expanded='true']";
 const FIELDS = "input, textarea, select, [contenteditable]";
@@ -44,24 +45,25 @@ const isBlocked = (target: EventTarget | null) =>
 	!!document.querySelector(OPEN_UI) ||
 	(target instanceof Element && !!target.closest(`${FIELDS}, ${IGNORE}`));
 
-const ScrollAdvance = () => {
+const ScrollAdvanceBar = () => {
 	const pathname = usePathname();
 	const router = useRouter();
 	const barRef = useRef<HTMLAnchorElement>(null);
 	const gesture = useRef({
 		progress: 0,
 		lastWheel: 0,
-		accumulating: false,
+		counting: false,
 		dir: 0,
 		lockUntil: 0,
-		armed: false,
-		startY: 0,
 		raf: 0,
 		drainTimer: undefined as ReturnType<typeof setTimeout> | undefined,
 		hideTimer: undefined as ReturnType<typeof setTimeout> | undefined,
+		idleTimer: undefined as ReturnType<typeof setTimeout> | undefined,
 	});
 	const [shown, setShown] = useState(false);
+	const [filling, setFilling] = useState(false);
 	const [direction, setDirection] = useState<"next" | "prev">("next");
+	const [touchDevice, setTouchDevice] = useState(false);
 
 	const current = firstSegment(pathname);
 	const index = navbarRoutes.findIndex((route) =>
@@ -72,7 +74,19 @@ const ScrollAdvance = () => {
 	const target = navbarRoutes[index + (direction === "next" ? 1 : -1)];
 
 	useEffect(() => {
-		if (index < 0) return;
+		const mq = window.matchMedia(TOUCH_QUERY);
+		const sync = () => setTouchDevice(mq.matches);
+		sync();
+		mq.addEventListener("change", sync);
+		return () => mq.removeEventListener("change", sync);
+	}, []);
+
+	useEffect(() => {
+		gesture.current.lockUntil = performance.now() + SETTLE;
+	}, []);
+
+	useEffect(() => {
+		if (index < 0 || touchDevice) return;
 		for (const route of [navbarRoutes[index - 1], navbarRoutes[index + 1]]) {
 			if (route) router.prefetch(route.href);
 		}
@@ -92,25 +106,38 @@ const ScrollAdvance = () => {
 			setShown(true);
 		};
 
-		const drain = () => {
+		const reset = () => {
 			clearTimeout(s.drainTimer);
+			clearTimeout(s.idleTimer);
 			s.progress = 0;
-			s.accumulating = false;
-			s.armed = false;
+			s.counting = false;
 			s.dir = 0;
+			setFilling(false);
+		};
+
+		const disarm = () => {
+			reset();
 			paint();
 			clearTimeout(s.hideTimer);
 			s.hideTimer = setTimeout(() => setShown(false), DRAIN_DURATION);
 		};
 
-		const navigate = (href: (typeof navbarRoutes)[number]["href"]) => {
-			clearTimeout(s.drainTimer);
-			clearTimeout(s.hideTimer);
+		const kick = () => {
+			clearTimeout(s.idleTimer);
+			s.idleTimer = setTimeout(disarm, IDLE);
+		};
+
+		const drain = () => {
 			s.progress = 0;
-			s.accumulating = false;
-			s.armed = false;
-			s.dir = 0;
-			s.lockUntil = performance.now() + NAV_LOCK;
+			s.counting = false;
+			setFilling(false);
+			paint();
+		};
+
+		const navigate = (href: (typeof navbarRoutes)[number]["href"]) => {
+			reset();
+			clearTimeout(s.hideTimer);
+			s.lockUntil = performance.now() + SETTLE;
 			paint();
 			setShown(false);
 			router.push(href);
@@ -132,87 +159,44 @@ const ScrollAdvance = () => {
 			const scroller = findScroller(e.target, main);
 			const atEdge = d > 0 ? atBottom(scroller) : atTop(scroller);
 			if (!next || !atEdge) {
-				s.accumulating = false;
-				if (s.progress > 0) drain();
+				if (s.dir) disarm();
 				return;
 			}
-			if (d !== s.dir) {
-				s.progress = 0;
-				s.accumulating = false;
-				s.dir = d;
+			if (s.dir && s.dir !== d) {
+				disarm();
+				return;
 			}
-			if (!s.accumulating) {
-				if (gap < MOMENTUM_GAP) return;
-				s.accumulating = true;
+			if (!s.dir) {
+				s.dir = d;
+				reveal(d > 0 ? "next" : "prev");
+				paint();
+				kick();
+				return;
+			}
+			kick();
+			if (!s.counting) {
+				if (gap < NEW_GESTURE_GAP) return;
+				s.counting = true;
+				setFilling(true);
 			}
 			s.progress = Math.min(1, s.progress + Math.abs(delta) / WHEEL_THRESHOLD);
-			reveal(d > 0 ? "next" : "prev");
 			paint();
 			if (s.progress >= 1) return navigate(next.href);
 			clearTimeout(s.drainTimer);
 			s.drainTimer = setTimeout(drain, DRAIN_DELAY);
 		};
 
-		const onTouchStart = (e: TouchEvent) => {
-			s.armed = false;
-			const main = mainOf(e.target);
-			if (
-				!main ||
-				!navbarRoutes[index + 1] ||
-				performance.now() < s.lockUntil ||
-				isBlocked(e.target)
-			) {
-				return;
-			}
-			s.armed = atBottom(findScroller(e.target, main));
-			s.startY = e.touches[0].clientY;
-		};
-
-		const onTouchMove = (e: TouchEvent) => {
-			if (!s.armed) return;
-			const p = Math.min(
-				1,
-				Math.max(0, s.startY - e.touches[0].clientY) / TOUCH_THRESHOLD,
-			);
-			if (p === 0 && s.progress === 0) return;
-			if (p === 0) return drain();
-			s.progress = p;
-			reveal("next");
-			paint();
-		};
-
-		const onTouchEnd = () => {
-			if (!s.armed) return;
-			const next = navbarRoutes[index + 1];
-			if (s.progress >= 1 && next) return navigate(next.href);
-			if (s.progress > 0) drain();
-			s.armed = false;
-		};
-
-		const opts = { passive: true } as const;
-		window.addEventListener("wheel", onWheel, opts);
-		window.addEventListener("touchstart", onTouchStart, opts);
-		window.addEventListener("touchmove", onTouchMove, opts);
-		window.addEventListener("touchend", onTouchEnd, opts);
-		window.addEventListener("touchcancel", onTouchEnd, opts);
+		window.addEventListener("wheel", onWheel, { passive: true });
 		return () => {
 			window.removeEventListener("wheel", onWheel);
-			window.removeEventListener("touchstart", onTouchStart);
-			window.removeEventListener("touchmove", onTouchMove);
-			window.removeEventListener("touchend", onTouchEnd);
-			window.removeEventListener("touchcancel", onTouchEnd);
 			cancelAnimationFrame(s.raf);
-			clearTimeout(s.drainTimer);
 			clearTimeout(s.hideTimer);
-			s.progress = 0;
-			s.accumulating = false;
-			s.armed = false;
-			s.dir = 0;
+			reset();
 			setShown(false);
 		};
-	}, [index, router]);
+	}, [index, router, touchDevice]);
 
-	if (!target) return null;
+	if (!target || touchDevice) return null;
 
 	const isNext = direction === "next";
 	const label = target.name.replace(/^_/, "").replace(/-/g, " ");
@@ -230,7 +214,7 @@ const ScrollAdvance = () => {
 					: "top-[calc(3.5rem+0.375rem+0.75rem)] md:top-[calc(3.5rem+2rem+0.75rem)]"
 			} ${shown ? "opacity-100" : "pointer-events-none opacity-0"}`}
 		>
-			{`// keep scrolling ${isNext ? "→" : "←"} ${target.name}`}
+			{`// ${filling ? "keep scrolling" : "scroll again"} ${isNext ? "→" : "←"} ${target.name}`}
 			<span
 				aria-hidden="true"
 				style={{ transform: "scaleX(var(--progress, 0))" }}
@@ -238,6 +222,11 @@ const ScrollAdvance = () => {
 			/>
 		</Link>
 	);
+};
+
+const ScrollAdvance = () => {
+	const pathname = usePathname();
+	return <ScrollAdvanceBar key={pathname} />;
 };
 
 export default ScrollAdvance;
