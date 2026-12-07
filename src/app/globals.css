@@ -4,6 +4,7 @@
 	--animate-*: initial;
 	--animate-fade-in-up: fadeInUp 0.5s cubic-bezier(0.61, 1, 0.88, 1);
 	--animate-fade-out: fadeOut 0.5s ease-out;
+	--animate-fade-in: fadeIn 0.2s ease-out;
 	--animate-blink: blink 1.1s infinite;
 
 	--ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
@@ -250,6 +251,14 @@
 		100% {
 			opacity: 1;
 			transform: translateY(0);
+		}
+	}
+	@keyframes fadeIn {
+		0% {
+			opacity: 0;
+		}
+		100% {
+			opacity: 1;
 		}
 	}
 	@keyframes fadeOut {

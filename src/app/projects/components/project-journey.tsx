@@ -1,14 +1,8 @@
-import { Suspense } from "react";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { cn } from "@/lib/tailwind.util";
-import { COPY, formatProjectName, STAGES } from "../constants";
-import type { FeaturedProject, Project, ProjectStage } from "../types";
+import { COPY, formatProjectName } from "../constants";
+import type { FeaturedProject, Project } from "../types";
 import { getStackIcons } from "../utils";
-import {
-	JourneyFilter,
-	type JourneyStage,
-	JourneyTree,
-} from "./journey-filter";
 import { KindBadge, ProjectActions, StackChips } from "./project-actions";
 import { type IconKey, iconsMap } from "./sidebar";
 
@@ -61,17 +55,16 @@ const ProjectLanguageIcons = ({
 
 type ProjectCardProps = {
 	project: FeaturedProject;
-	className?: string;
 };
 
 const CARD_STACK_CHIPS = 3;
 const CARD_HIGHLIGHTS = 2;
 
-export const ProjectCard = ({ project, className }: ProjectCardProps) => {
+export const ProjectCard = ({ project }: ProjectCardProps) => {
 	const { id, detail } = project;
 
 	return (
-		<article className={cn("flex min-w-0 flex-col gap-2", className)}>
+		<article className="flex h-full min-w-0 flex-col gap-2">
 			<div className="flex items-baseline gap-2 text-sm">
 				<span className="font-medium text-indigo-400 text-nowrap">
 					{COPY.project} {id}
@@ -120,7 +113,7 @@ type ProjectJourneyItemProps = {
 	project: Project;
 };
 
-const ProjectJourneyItem = ({ project }: ProjectJourneyItemProps) => {
+export const ProjectJourneyItem = ({ project }: ProjectJourneyItemProps) => {
 	return (
 		<div className="flex items-center justify-between gap-3 py-2 pl-2">
 			<div className="flex min-w-0 items-center gap-3">
@@ -144,30 +137,3 @@ const ProjectJourneyItem = ({ project }: ProjectJourneyItemProps) => {
 		</div>
 	);
 };
-
-type ProjectJourneyProps = {
-	projects: Project[];
-	grouped: Map<ProjectStage, Project[]>;
-};
-
-const ProjectJourney = ({ projects, grouped }: ProjectJourneyProps) => {
-	if (projects.length === 0) return null;
-
-	const stages: JourneyStage[] = STAGES.map(({ stage, label }) => ({
-		stage,
-		label,
-		items: (grouped.get(stage) ?? []).map((project) => ({
-			name: project.name,
-			languages: project.language,
-			node: <ProjectJourneyItem project={project} />,
-		})),
-	}));
-
-	return (
-		<Suspense fallback={<JourneyTree stages={stages} />}>
-			<JourneyFilter stages={stages} />
-		</Suspense>
-	);
-};
-
-export default ProjectJourney;

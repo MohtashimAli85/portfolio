@@ -1,4 +1,4 @@
-import type { IconKey } from "./components/sidebar";
+import { type IconKey, SKILLS } from "./components/sidebar";
 import { STAGE_ORDER } from "./constants";
 import type {
 	FeaturedProject,
@@ -10,14 +10,64 @@ import type {
 const HTML_CSS_LANGS = new Set(["html", "css", "scss"]);
 const JS_LANGS = new Set(["javascript", "typescript"]);
 
-function normalizeLanguage(language: string): string {
-	return language.toLowerCase();
+const SKILL_ALIASES = new Map<string, IconKey>([
+	["html", "html"],
+	["html5", "html"],
+	["css", "css"],
+	["css3", "css"],
+	["scss", "css"],
+	["javascript", "javascript"],
+	["js", "javascript"],
+	["typescript", "typescript"],
+	["react", "react"],
+	["react-dom", "react"],
+	["next", "next"],
+	["next.js", "next"],
+]);
+
+export function normalizeLanguage(language: string): IconKey | undefined {
+	const name = language
+		.trim()
+		.toLowerCase()
+		.replace(/\s+v?\d[\d.]*$/, "");
+	return SKILL_ALIASES.get(name);
+}
+
+export function getSkills(languages: string[] = []): IconKey[] {
+	const skills = languages
+		.map((language) => normalizeLanguage(language))
+		.filter((skill): skill is IconKey => skill !== undefined);
+	return [...new Set(skills)];
+}
+
+export function countSkills(skillSets: IconKey[][]): Record<IconKey, number> {
+	const counts = Object.fromEntries(
+		SKILLS.map(({ value }) => [value, 0]),
+	) as Record<IconKey, number>;
+	for (const skills of skillSets) {
+		for (const skill of skills) counts[skill] += 1;
+	}
+	return counts;
+}
+
+export function parseSkills(values: string[]): IconKey[] {
+	return SKILLS.map(({ value }) => value).filter((value) =>
+		values.includes(value),
+	);
+}
+
+export function matchesSkills(skills: IconKey[], selected: IconKey[]) {
+	return (
+		selected.length === 0 || selected.some((skill) => skills.includes(skill))
+	);
 }
 
 export function getProjectStage(project: Project): ProjectStage {
 	if (project.stage) return project.stage;
 
-	const langs = (project.language ?? []).map(normalizeLanguage);
+	const langs = (project.language ?? []).map((language) =>
+		language.toLowerCase(),
+	);
 
 	if (langs.some((l) => l === "next")) return "next";
 	if (langs.some((l) => l === "react" || l === "react-dom")) return "react";
@@ -43,16 +93,6 @@ export function splitFeatured(projects: Project[], details: ProjectDetail[]) {
 	);
 
 	return { featured, archive };
-}
-
-export function matchesSkills(
-	languages: string[] | undefined,
-	skills?: string,
-) {
-	if (!skills) return true;
-	return Boolean(
-		languages?.some((language) => skills.includes(normalizeLanguage(language))),
-	);
 }
 
 export function groupByStage(
