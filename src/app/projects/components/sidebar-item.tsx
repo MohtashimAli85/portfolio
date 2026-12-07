@@ -3,7 +3,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useOptimistic, useTransition } from "react";
 import Checkbox from "@/components/ui/checkbox";
 import { PendingDot } from "@/components/ui/link-pending";
-import { cn } from "@/lib/tailwind.util";
 import { formatProjectCount } from "../constants";
 import { parseSkills } from "../utils";
 import { iconsMap, type SkillItem } from "./sidebar";
@@ -31,21 +30,13 @@ const SkillOption = ({
 			onChange={onChange}
 			aria-label={`${skill.label}, ${formatProjectCount(count)}`}
 		/>
-		<span
-			className={cn(
-				"[&>svg]:size-6 flex items-center gap-2 [&>svg]:text-slate-500",
-				count === 0 && "opacity-50",
-			)}
-		>
+		<span className="[&>svg]:size-6 flex items-center gap-2 [&>svg]:text-slate-500">
 			{iconsMap[skill.value]}
 			{skill.label}
 		</span>
 		<span
 			aria-hidden="true"
-			className={cn(
-				"ml-auto pr-5 font-mono text-xs tabular-nums text-theme-foreground",
-				count === 0 && "opacity-50",
-			)}
+			className="ml-auto pr-5 font-mono text-xs tabular-nums text-theme-foreground"
 		>
 			{count}
 		</span>

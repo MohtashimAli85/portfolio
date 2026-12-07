@@ -1,20 +1,15 @@
+import Image from "next/image";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { cn } from "@/lib/tailwind.util";
 import { COPY, formatProjectName } from "../constants";
-import type { FeaturedProject, Project } from "../types";
+import type { FeaturedProject } from "../types";
 import { getStackIcons } from "../utils";
 import { KindBadge, ProjectActions, StackChips } from "./project-actions";
 import { type IconKey, iconsMap } from "./sidebar";
 
 type ProjectLanguageIconsProps = {
 	languages?: string[];
-	size?: "default" | "sm";
 };
-
-const sizeClasses = {
-	default: "size-8 rounded-lg text-lg",
-	sm: "size-6 rounded-md text-sm",
-} as const;
 
 const toneClasses: Partial<Record<IconKey, string>> = {
 	typescript: "text-sky-400",
@@ -25,10 +20,7 @@ const toneClasses: Partial<Record<IconKey, string>> = {
 	css: "text-blue-400",
 };
 
-const ProjectLanguageIcons = ({
-	languages,
-	size = "default",
-}: ProjectLanguageIconsProps) => {
+const ProjectLanguageIcons = ({ languages }: ProjectLanguageIconsProps) => {
 	const keys = [...new Set(languages?.map((l) => l.toLowerCase()))].filter(
 		(key): key is IconKey => key in iconsMap,
 	);
@@ -40,8 +32,7 @@ const ProjectLanguageIcons = ({
 					key={key}
 					title={key}
 					className={cn(
-						"grid place-items-center bg-theme-backdrop ring-1 ring-theme-stroke",
-						sizeClasses[size],
+						"grid size-8 place-items-center rounded-lg bg-theme-backdrop text-lg ring-1 ring-theme-stroke",
 						toneClasses[key],
 					)}
 				>
@@ -62,6 +53,7 @@ const CARD_HIGHLIGHTS = 2;
 
 export const ProjectCard = ({ project }: ProjectCardProps) => {
 	const { id, detail } = project;
+	const cover = detail.images?.[0];
 
 	return (
 		<article className="flex h-full min-w-0 flex-col gap-2">
@@ -74,6 +66,17 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
 				</span>
 			</div>
 			<Card className="group/project flex-1 bg-theme-background [--card-spacing:--spacing(5)] transition-[box-shadow,transform] duration-200 focus-within:ring-indigo-400/60 hover:ring-indigo-400/60 motion-safe:hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/30">
+				{cover && (
+					<Image
+						src={cover.src}
+						alt={cover.alt}
+						width={cover.width}
+						height={cover.height}
+						sizes="(min-width: 768px) 600px, 100vw"
+						loading="lazy"
+						className="aspect-[16/10] h-auto w-full rounded-t-xl border-b border-theme-stroke object-cover object-top"
+					/>
+				)}
 				<CardContent className="flex flex-1 flex-col gap-4">
 					<div className="flex items-center justify-between gap-3">
 						<ProjectLanguageIcons languages={getStackIcons(detail.stack)} />
@@ -106,34 +109,5 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
 				</CardFooter>
 			</Card>
 		</article>
-	);
-};
-
-type ProjectJourneyItemProps = {
-	project: Project;
-};
-
-export const ProjectJourneyItem = ({ project }: ProjectJourneyItemProps) => {
-	return (
-		<div className="flex items-center justify-between gap-3 py-2 pl-2">
-			<div className="flex min-w-0 items-center gap-3">
-				<span className="font-mono text-sm text-muted-foreground truncate">
-					{formatProjectName(project.name)}
-				</span>
-				<ProjectLanguageIcons languages={project.language} size="sm" />
-			</div>
-			<a
-				href={project.url}
-				target="_blank"
-				rel="noreferrer"
-				className="shrink-0 py-3 pl-3 text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
-			>
-				{COPY.view}
-				<span className="sr-only">
-					{" "}
-					{formatProjectName(project.name)} (opens in a new tab)
-				</span>
-			</a>
-		</div>
 	);
 };

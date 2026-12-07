@@ -47,7 +47,7 @@ export const Sidebar = ({ counts }: { counts: Record<IconKey, number> }) => {
 				<Collapsible defaultOpen>
 					<CollapsibleTrigger>projects</CollapsibleTrigger>
 					<CollapsibleContent className="flex flex-wrap gap-2 p-3 md:block md:space-y-1">
-						{SKILLS.map((skill) => (
+						{SKILLS.filter((skill) => counts[skill.value] > 0).map((skill) => (
 							<Suspense
 								key={skill.value}
 								fallback={

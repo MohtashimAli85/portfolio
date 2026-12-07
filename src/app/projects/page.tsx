@@ -3,13 +3,12 @@ import { Suspense } from "react";
 import { TabProvider } from "@/components/ui/tabs";
 import repos from "@/data/github-repos.json";
 import { pageMetadata } from "@/lib/seo";
-import { ProjectCard, ProjectJourneyItem } from "./components/project-journey";
+import { ProjectCard } from "./components/project-journey";
 import { ProjectsBrowser, ProjectsFilter } from "./components/projects-browser";
 import { Sidebar } from "./components/sidebar";
-import { STAGES } from "./constants";
 import { projectDetails } from "./details";
 import type { Project } from "./types";
-import { countSkills, getSkills, groupByStage, splitFeatured } from "./utils";
+import { countSkills, getFeaturedProjects, getSkills } from "./utils";
 
 export const metadata: Metadata = pageMetadata({
 	title: "Projects",
@@ -23,11 +22,10 @@ const Projects = () => {
 		? repos.map((repo, index) => ({ ...repo, id: index + 1 }))
 		: [];
 
-	const { featured, archive } = splitFeatured(items, projectDetails);
-	const groupedArchive = groupByStage(archive);
+	const featured = getFeaturedProjects(items, projectDetails);
 
 	const browser = {
-		total: featured.length + archive.length,
+		total: featured.length,
 		featured: featured.map((project) => ({
 			slug: project.detail.slug,
 			skills: getSkills([
@@ -36,21 +34,9 @@ const Projects = () => {
 			]),
 			node: <ProjectCard project={project} />,
 		})),
-		stages: STAGES.map(({ stage, label }) => ({
-			stage,
-			label,
-			items: (groupedArchive.get(stage) ?? []).map((project) => ({
-				name: project.name,
-				skills: getSkills(project.language),
-				node: <ProjectJourneyItem project={project} />,
-			})),
-		})),
 	};
 
-	const counts = countSkills([
-		...browser.featured.map(({ skills }) => skills),
-		...browser.stages.flatMap(({ items }) => items.map(({ skills }) => skills)),
-	]);
+	const counts = countSkills(browser.featured.map(({ skills }) => skills));
 
 	return (
 		<TabProvider>
