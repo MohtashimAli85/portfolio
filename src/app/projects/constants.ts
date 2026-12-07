@@ -16,6 +16,8 @@ export const COPY = {
 	highlights: "highlights",
 	stack: "stack",
 	gallery: "gallery",
+	clearFilters: "clear-filters",
+	noMatches: "// no projects match these skills",
 } as const;
 
 export const FOCUS_RING =
@@ -52,4 +54,8 @@ export function formatStageTitle(
 
 export function formatEarlierProjectsLabel(count: number) {
 	return `${COPY.earlierProjects} (${count})`;
+}
+
+export function formatProjectCount(count: number) {
+	return `${count} ${count === 1 ? "project" : "projects"}`;
 }
