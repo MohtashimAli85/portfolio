@@ -98,7 +98,8 @@ export default function Home() {
 							<Typing text="Lead Frontend Engineer" />
 						</h2>
 						<p className="text-sm text-theme-foreground md:text-base xl:text-sm 2xl:text-base">
-							{"//"} Your Next Dev — 4+ years building production frontends
+							{"//"} performance & frontend architecture · 4+ years in
+							production
 						</p>
 					</div>
 					<div className="space-y-4 text-xs sm:text-sm md:text-base xl:space-y-3">

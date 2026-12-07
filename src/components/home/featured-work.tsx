@@ -17,7 +17,7 @@ export default function FeaturedWork({ className }: { className?: string }) {
 					<LayerStage />
 				</div>
 				<p className="mt-1 pl-[3%] text-theme-foreground text-xs">
-					{"//"} values measured live from the DOM
+					{"//"} hover a layer · every value is measured live
 				</p>
 			</div>
 		</div>

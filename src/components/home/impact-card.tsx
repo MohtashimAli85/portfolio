@@ -67,6 +67,7 @@ interface TileProps {
 	prefix?: string;
 	value: string;
 	label: string;
+	source: string;
 	stroke: string;
 	guided?: boolean;
 	top?: ReactNode;
@@ -78,6 +79,7 @@ function Tile({
 	prefix,
 	value,
 	label,
+	source,
 	stroke,
 	guided,
 	top,
@@ -146,6 +148,15 @@ function Tile({
 				<span data-g={guided ? "label" : undefined} className="block w-fit">
 					{label}
 				</span>
+			</p>
+			<p
+				className={cn(
+					"relative mt-[0.3em] font-mono text-[0.7em] leading-[1.4]",
+					isRender && "text-theme-foreground",
+					layer === "a11y" && "text-theme-foreground/70",
+				)}
+			>
+				{source}
 			</p>
 			{bottom && (
 				<Detail
@@ -342,6 +353,7 @@ export function ImpactCard({ layer, metrics, ref }: ImpactCardProps) {
 						layer={layer}
 						value="90%"
 						label="client's hosting bill"
+						source="perf consulting · 2025"
 						stroke={stroke}
 						guided
 						top={tileTop}
@@ -350,7 +362,8 @@ export function ImpactCard({ layer, metrics, ref }: ImpactCardProps) {
 						layer={layer}
 						prefix="up to"
 						value="32%"
-						label="bundle size, led"
+						label="page bundle, heaviest route"
+						source="spark ai · 2026"
 						stroke={stroke}
 						bottom={tileBottom}
 					/>
