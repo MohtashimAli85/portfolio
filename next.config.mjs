@@ -22,6 +22,11 @@ const nextConfig = {
 				destination: "/Mohtashim-Ali-Resume.pdf",
 				permanent: true,
 			},
+			{
+				source: "/profile",
+				destination: "/profile/professional/spark-ai",
+				permanent: false,
+			},
 		];
 	},
 };

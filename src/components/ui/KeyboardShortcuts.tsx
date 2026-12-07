@@ -25,7 +25,7 @@ function getShortcuts(router: Router): Shortcut[] {
 		{
 			action: "Go to Profile",
 			keybinding: "Ctrl + G",
-			handler: () => router.push("/profile/personal"),
+			handler: () => router.push("/profile/professional/spark-ai"),
 			matches: (e) => e.key.toLowerCase() === "g" && !e.shiftKey,
 		},
 		{

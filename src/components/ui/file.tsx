@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 
 const PREFIX_CHARS = 3;
 const MOBILE_INDENT = 16;
+const BULLET = "- ";
+const HANGING_INDENT = "  ";
 
 function splitIntoLines(text: string, charsPerLine: number): string[] {
 	const words = text.split(" ");
@@ -65,9 +67,19 @@ const FileContent = ({ children }: { children: React.ReactNode }) => {
 	for (const para of paragraphs) {
 		if (!para) {
 			contentLines.push("");
-		} else {
-			contentLines.push(...splitIntoLines(para, charsPerLine));
+			continue;
 		}
+		const isBullet = para.startsWith(BULLET);
+		const body = isBullet ? para.slice(BULLET.length) : para;
+		const wrapped = splitIntoLines(
+			body,
+			isBullet ? charsPerLine - BULLET.length : charsPerLine,
+		);
+		contentLines.push(
+			...wrapped.map((line, i) =>
+				isBullet ? `${i === 0 ? BULLET : HANGING_INDENT}${line}` : line,
+			),
+		);
 	}
 
 	const formattedLines = [
@@ -116,7 +128,7 @@ const FileContent = ({ children }: { children: React.ReactNode }) => {
 							/>
 							<span className="table-cell pl-4 md:pl-0 leading-6 md:leading-7 whitespace-pre">
 								<span className="hidden md:inline">{prefix}</span>
-								{content}
+								{content || " "}
 							</span>
 						</div>
 					);

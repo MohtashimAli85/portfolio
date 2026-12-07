@@ -10,7 +10,7 @@ const navbarRoutes: NavbarRoute[] = [
 	},
 	{
 		name: "_about-me",
-		href: "/profile/personal/overview" as Route,
+		href: "/profile/professional/spark-ai" as Route,
 	},
 	{
 		name: "_projects",
